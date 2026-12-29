@@ -1,0 +1,5 @@
+(FPCore (x s)
+ :name "Logistic function"
+ :precision binary32
+ :pre (<= 0 s 1.0651631)
+ (/ 1 (+ 1 (exp (/ (- x) s)))))

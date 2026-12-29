@@ -1,0 +1,14 @@
+# ERS (Learned) at the default node limit, with model_dir relative to applications/szalinski/.
+schedulers:
+  - name: drs-10K
+    kind: ceres-policy
+    node_limit: 10000
+    phase_rules: 65
+    model_dir: ../../drs/models/szalinski
+    threshold: 0.3
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 10000
+      match_limit: 100000
+      ban_length: 5

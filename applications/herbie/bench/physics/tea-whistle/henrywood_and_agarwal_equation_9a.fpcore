@@ -1,0 +1,3 @@
+(FPCore (w0 M D h l d)
+ :name "Henrywood and Agarwal, Equation (9a)"
+ (* w0 (sqrt (- 1 (* (pow (/ (* M D) (* 2 d)) 2) (/ h l))))))

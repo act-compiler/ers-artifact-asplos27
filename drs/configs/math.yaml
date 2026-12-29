@@ -1,0 +1,23 @@
+# ERS (Learned) on Math: how the policy model is trained and run.
+node_limit: 5000
+seed: 0
+
+# Synthetic e-graphs, of the size and depth of the benchmarks' input e-graphs.
+synthesis:
+  enodes: [42, 113.5, 169.5, 225.5, 307] # minimum, quartiles, and maximum
+  sharing: 1.7686263640707929 # term nodes per e-node
+  depth: 11 # nodes on the longest path
+  max_roots: 1
+  leaves: ["0", "1", "2", "a"]
+
+# ERS (Online) decisions recorded on each e-graph.
+recording:
+  max_steps: 32 # decisions followed per e-graph
+  branches: 8 # deviations tried at each of them
+  branch_depth: 3 # decisions followed per deviation
+  max_branch_decisions: 1024 # decisions recorded on deviations, per e-graph
+
+train:
+  batch_size: 16
+  max_candidates: 64 # recorded rule subsets read per decision
+  lr: 0.001

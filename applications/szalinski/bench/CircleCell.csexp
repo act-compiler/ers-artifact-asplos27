@@ -1,0 +1,28 @@
+(Binop Diff
+    (Affine Trans (Vec3 10 10 1.5)
+      (Affine Scale (Vec3 20 20 3)
+        (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+          (Cube (Vec3 1 1 1) false))))
+    (Binop Union
+        (Binop Union
+            (Binop Union
+                (Affine Trans (Vec3 5 5 1.5)
+                  (Affine Scale (Vec3 6.4 5.542 3)
+                    (Affine Trans (Vec3 0 0 0)
+                      (Affine Scale (Vec3 0.5 0.577 1)
+                        (Cylinder (Vec3 1 1 1) (Vec3 6 12 2) true)))))
+                (Affine Trans (Vec3 15 5 1.5)
+                  (Affine Scale (Vec3 6.4 5.542 3)
+                    (Affine Trans (Vec3 0 0 0)
+                      (Affine Scale (Vec3 0.5 0.577 1)
+                        (Cylinder (Vec3 1 1 1) (Vec3 6 12 2) true))))))
+            (Affine Trans (Vec3 5 15 1.5)
+              (Affine Scale (Vec3 6.4 5.542 3)
+                (Affine Trans (Vec3 0 0 0)
+                  (Affine Scale (Vec3 0.5 0.577 1)
+                    (Cylinder (Vec3 1 1 1) (Vec3 6 12 2) true))))))
+        (Affine Trans (Vec3 15 15 1.5)
+          (Affine Scale (Vec3 6.4 5.542 3)
+            (Affine Trans (Vec3 0 0 0)
+              (Affine Scale (Vec3 0.5 0.577 1)
+                (Cylinder (Vec3 1 1 1) (Vec3 6 12 2) true)))))))

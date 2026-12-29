@@ -1,0 +1,5 @@
+(FPCore (x)
+ :name "sqrt sqr"
+ :herbie-target
+ (if (< x 0) 2 0)
+ (- (/ x x) (* (/ 1 x) (sqrt (* x x)))))

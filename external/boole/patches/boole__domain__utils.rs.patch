@@ -1,0 +1,66 @@
+diff --git b/applications/boole/domain/utils.rs a/applications/boole/domain/utils.rs
+index 6843f59a..ed218e0e 100644
+--- b/applications/boole/domain/utils.rs
++++ a/applications/boole/domain/utils.rs
+@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
+ use std::fs::File;
+ use std::io::{self, BufRead, BufReader};
+ 
+-use indexmap::IndexSet;
++use indexmap::{IndexMap, IndexSet};
+ 
+ use super::analysis::BooleAnalysis;
+ use super::language::SimpleLanguage;
+@@ -11,12 +11,12 @@ pub type EGraph = egg::EGraph<SimpleLanguage, BooleAnalysis>;
+ pub type Rewrite = egg::Rewrite<SimpleLanguage, BooleAnalysis>;
+ 
+ fn topological_sort_or_cycle(
+-  vertices: HashSet<String>,
+-  map_edge_output_node: HashMap<String, HashSet<String>>,
++  vertices: IndexSet<String>,
++  map_edge_output_node: HashMap<String, IndexSet<String>>,
+   out_pairs: HashMap<String, Vec<String>>,
+ ) -> Result<IndexSet<String>, Vec<String>> {
+   let mut graph = HashMap::new();
+-  let mut in_degree = HashMap::new();
++  let mut in_degree: IndexMap<String, usize> = IndexMap::new();
+   let mut queue = VecDeque::new();
+   let mut order = IndexSet::new();
+ 
+@@ -79,8 +79,8 @@ fn topological_sort_or_cycle(
+ }
+ 
+ fn find_cycle(
+-  vertices: HashSet<String>,
+-  map_edge_output_node: HashMap<String, HashSet<String>>,
++  vertices: IndexSet<String>,
++  map_edge_output_node: HashMap<String, IndexSet<String>>,
+   out_pairs: HashMap<String, Vec<String>>,
+ ) -> Vec<String> {
+   let mut visited = HashSet::new();
+@@ -181,13 +181,13 @@ pub fn parse_graph_w_bench(
+ 
+   let mut output_data: Vec<String> = Vec::new();
+   let mut input_data: Vec<String> = Vec::new();
+-  let mut vertices: HashSet<String> = HashSet::new();
++  let mut vertices: IndexSet<String> = IndexSet::new();
+   let mut edges: HashSet<String> = HashSet::new();
+   let mut operation_index: HashMap<String, usize> = HashMap::<String, usize>::new();
+   let mut out_pairs: HashMap<String, Vec<String>> = HashMap::<String, Vec<String>>::new();
+   let mut in_pairs: HashMap<String, String> = HashMap::<String, String>::new();
+-  let mut map_edge_output_node: HashMap<String, HashSet<String>> =
+-    HashMap::<String, HashSet<String>>::new();
++  let mut map_edge_output_node: HashMap<String, IndexSet<String>> =
++    HashMap::<String, IndexSet<String>>::new();
+   let mut edge_pairs: HashMap<String, Vec<String>> = HashMap::<String, Vec<String>>::new();
+   for line in reader.lines() {
+     let line = line?;
+@@ -243,7 +243,7 @@ pub fn parse_graph_w_bench(
+         in_pairs.insert(left.to_string(), edge_name.clone());
+         map_edge_output_node
+           .entry(edge_name.to_string())
+-          .or_insert(HashSet::new())
++          .or_insert(IndexSet::new())
+           .insert(left.to_string());
+       }
+     }

@@ -1,0 +1,3 @@
+(FPCore (v)
+ :name "Falkner and Boettcher, Equation (22+)"
+ (/ 4 (* 3 PI (- 1 (* v v)) (sqrt (- 2 (* 6 (* v v)))))))

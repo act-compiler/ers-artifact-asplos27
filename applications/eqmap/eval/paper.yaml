@@ -1,0 +1,191 @@
+# Backoff and ERS (Online) at the paper's node limits.
+schedulers:
+  - name: backoff-1K
+    kind: backoff
+    node_limit: 1000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-1K
+    kind: ceres
+    node_limit: 1000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 1000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-2K
+    kind: backoff
+    node_limit: 2000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-2K
+    kind: ceres
+    node_limit: 2000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 2000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-4K
+    kind: backoff
+    node_limit: 4000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-4K
+    kind: ceres
+    node_limit: 4000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 4000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-8K
+    kind: backoff
+    node_limit: 8000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-8K
+    kind: ceres
+    node_limit: 8000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 8000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-16K
+    kind: backoff
+    node_limit: 16000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-16K
+    kind: ceres
+    node_limit: 16000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 16000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-32K
+    kind: backoff
+    node_limit: 32000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-32K
+    kind: ceres
+    node_limit: 32000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 32000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-48K
+    kind: backoff
+    node_limit: 48000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-48K
+    kind: ceres
+    node_limit: 48000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 48000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-64K
+    kind: backoff
+    node_limit: 64000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-64K
+    kind: ceres
+    node_limit: 64000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 64000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-80K
+    kind: backoff
+    node_limit: 80000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-80K
+    kind: ceres
+    node_limit: 80000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 80000
+      match_limit: 960
+      ban_length: 1
+
+  - name: backoff-96K
+    kind: backoff
+    node_limit: 96000
+    match_limit: 960
+    ban_length: 1
+
+  - name: ceres-96K
+    kind: ceres
+    node_limit: 96000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 96000
+      match_limit: 960
+      ban_length: 1

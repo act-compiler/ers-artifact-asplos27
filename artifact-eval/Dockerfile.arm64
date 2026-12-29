@@ -1,0 +1,29 @@
+FROM arm64v8/ubuntu:24.04
+
+# Scopes the prune in setup.sh
+LABEL artifact=ers
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Build tools, and CBC for egg's LP extractor
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential ca-certificates cmake coinor-libcbc-dev curl git \
+      pkg-config python3 python3-venv zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Plotting and harness dependencies
+ENV PATH=/opt/venv/bin:$PATH
+COPY requirements.txt /requirements.txt
+RUN python3 -m venv /opt/venv && pip install --no-cache-dir -r /requirements.txt
+
+# Rust toolchain
+ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+ENV PATH=$CARGO_HOME/bin:$PATH
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.99.0 -c rustfmt
+
+# git trusts the bind-mounted artifact
+RUN git config --system --add safe.directory /ers
+
+WORKDIR /ers
+
+CMD ["bash"]

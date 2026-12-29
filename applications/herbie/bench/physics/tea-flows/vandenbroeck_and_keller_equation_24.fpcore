@@ -1,0 +1,3 @@
+(FPCore (B x)
+ :name "VandenBroeck and Keller, Equation (24)"
+ (+ (- (* x (/ 1 (tan B)))) (/ 1 (sin B))))

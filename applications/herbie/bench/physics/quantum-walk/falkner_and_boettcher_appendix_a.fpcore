@@ -1,0 +1,3 @@
+(FPCore (a k m)
+ :name "Falkner and Boettcher, Appendix A"
+ (/ (* a (pow k m)) (+ 1 (* 10 k) (* k k))))

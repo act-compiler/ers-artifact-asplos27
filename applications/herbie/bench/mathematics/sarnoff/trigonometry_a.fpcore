@@ -1,0 +1,4 @@
+(FPCore (e v)
+  :name "Trigonometry A"
+  :pre (<= 0 e 1)
+  (/ (* e (sin v)) (+ 1 (* e (cos v)))))

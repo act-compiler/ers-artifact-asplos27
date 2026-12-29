@@ -1,0 +1,6 @@
+(FPCore (x y z)
+  :name "bug366 (missed optimization)"
+  :herbie-target
+  (hypot x (hypot y z))
+
+  (sqrt (+ (* x x) (+ (* y y) (* z z)))))

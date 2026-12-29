@@ -1,0 +1,4 @@
+(FPCore (x)
+  :name "x (used to be hard to sample)"
+  :pre (or (== x 0) (== x 10))
+  x)

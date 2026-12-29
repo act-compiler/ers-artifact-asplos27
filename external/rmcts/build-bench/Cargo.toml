@@ -1,0 +1,17 @@
+[package]
+name = "build-bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Tiny shim that pulls in rmcts/tests/math.rs (via include!) and
+# dumps one .expr per seed (0..50) under <bench-dir>/sources/. The generator
+# algorithm itself comes from upstream rmcts; this crate just sets up egg /
+# rand_chacha and writes files.
+
+[dependencies]
+egg = "0.9.3"
+ordered-float = "3.0.0"
+rand = "0.8.5"
+rand_chacha = "0.3.1"
+rmcts = { path = "../../../schedulers/mcts-geb" }

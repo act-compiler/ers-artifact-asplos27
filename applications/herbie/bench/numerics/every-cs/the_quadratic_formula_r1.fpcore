@@ -1,0 +1,9 @@
+(FPCore (a b c)
+ :name "The quadratic formula (r1)"
+ :herbie-target
+ (let ((d (- (* b b) (* 4 a c))))
+   (let ((r1 (/ (+ (- b) (sqrt d)) (* 2 a))))
+     (let ((r2 (/ (- (- b) (sqrt d)) (* 2 a))))
+       (if (< b 0) r1 (/ c (* a r2))))))
+ (let ((d (- (* b b) (* 4 a c))))
+   (/ (+ (- b) (sqrt d)) (* 2 a))))

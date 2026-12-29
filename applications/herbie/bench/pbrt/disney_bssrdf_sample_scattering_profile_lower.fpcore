@@ -1,0 +1,5 @@
+(FPCore (s u)
+ :name "Disney BSSRDF, sample scattering profile, lower"
+ :precision binary32
+ :pre (and (<= 0 s 256) (<= 2.328306437e-10 u 0.25))
+ (* s (log (/ 1 (- 1 (* 4 u))))))

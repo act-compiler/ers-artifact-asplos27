@@ -1,0 +1,1 @@
+(BUS (MUX s1 (MUX s0 a b) (MUX s0 c d)) (MUX s1 (MUX s0 a b) (MUX s0 a b)))

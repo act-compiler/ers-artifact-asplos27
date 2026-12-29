@@ -1,0 +1,7 @@
+(FPCore (lambda1 lambda2 phi1 phi2)
+ :name "Bearing on a great circle"
+ (atan2
+  (* (sin (- lambda1 lambda2)) (cos phi2))
+  (-
+   (* (cos phi1) (sin phi2))
+   (* (sin phi1) (cos phi2) (cos (- lambda1 lambda2))))))

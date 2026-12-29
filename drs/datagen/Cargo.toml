@@ -1,0 +1,12 @@
+[package]
+name = "drs-datagen"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+egg = "0.9.3"
+math-domain = { path = "../../applications/math/runner" }
+rand = "0.9.2"
+schedulers = { path = "../../schedulers" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

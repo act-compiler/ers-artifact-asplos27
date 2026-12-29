@@ -1,0 +1,1 @@
+(BUS (XOR (XOR a b) cin) (NOT (NOR (AND a b) (AND cin (XOR a b)))))

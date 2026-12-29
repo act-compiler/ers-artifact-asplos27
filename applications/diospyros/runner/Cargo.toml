@@ -1,0 +1,23 @@
+[package]
+name = "diospyros-domain"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "diospyros_domain"
+path = "src/lib.rs"
+
+[[bin]]
+name = "diospyros-eval"
+path = "src/runner.rs"
+
+[dependencies]
+egg = { version = "0.9.3", features = ["lp"] }
+itertools = "0.14.0"
+lexpr = "0.2.5"
+schedulers = { path = "../../../schedulers" }
+serde = { version = "1", features = ["derive"] }
+
+[features]
+vec_width_2 = []
+vec_width_8 = []

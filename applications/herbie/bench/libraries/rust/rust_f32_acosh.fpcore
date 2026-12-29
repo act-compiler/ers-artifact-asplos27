@@ -1,0 +1,10 @@
+(FPCore (x)
+  :name "Rust f32::acosh"
+  :spec (acosh x)
+  :precision binary32
+  :pre (>= x 1)
+
+  :herbie-target
+  (log (+ x (* (sqrt (- x 1)) (sqrt (+ x 1)))))
+
+  (log (+ x (sqrt (- (* x x) 1)))))

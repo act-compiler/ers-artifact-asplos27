@@ -1,0 +1,4 @@
+(FPCore (a b)
+  :name "Eccentricity of an ellipse"
+  :pre (<= 0 b a 1)
+  (sqrt (fabs (/ (- (* a a) (* b b)) (* a a)))))

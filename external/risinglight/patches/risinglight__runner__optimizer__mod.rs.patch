@@ -1,0 +1,37 @@
+diff --git b/applications/risinglight/runner/optimizer/mod.rs a/applications/risinglight/runner/optimizer/mod.rs
+index 2ac3f6c..047cd0f 100644
+--- b/applications/risinglight/runner/optimizer/mod.rs
++++ a/applications/risinglight/runner/optimizer/mod.rs
+@@ -35,12 +35,12 @@ impl Optimizer {
+     }
+ 
+     // 1. pushdown apply
+-    self.optimize_stage(&mut expr, &mut cost, STAGE1_RULES.iter(), 2, 6);
++    self.optimize_stage(1, &mut expr, &mut cost, STAGE1_RULES.iter(), 2, 6);
+     // 2. pushdown predicate and projection
+     let rules = STAGE2_RULES.iter().chain(&extra_rules);
+-    self.optimize_stage(&mut expr, &mut cost, rules, 4, 6);
++    self.optimize_stage(2, &mut expr, &mut cost, rules, 4, 6);
+     // 3. join reorder and hashjoin
+-    self.optimize_stage(&mut expr, &mut cost, STAGE3_RULES.iter(), 3, 8);
++    self.optimize_stage(3, &mut expr, &mut cost, STAGE3_RULES.iter(), 3, 8);
+     expr
+   }
+ 
+@@ -48,13 +48,15 @@ impl Optimizer {
+   /// In each iteration, the best expression is selected as the input of the next iteration.
+   fn optimize_stage<'a>(
+     &self,
++    stage: usize,
+     expr: &mut RecExpr,
+     cost: &mut f32,
+     rules: impl IntoIterator<Item = &'a Rewrite> + Clone,
+     iteration: usize,
+     iter_limit: usize,
+   ) {
+-    for _ in 0..iteration {
++    for round in 0..iteration {
++      crate::app::evaluate_on(&self.analysis, expr, rules.clone(), stage, round);
+       let runner = egg::Runner::<_, _, ()>::new(self.analysis.clone())
+         .with_expr(expr)
+         .with_iter_limit(iter_limit)

@@ -1,0 +1,91 @@
+# Backoff and ERS (Online) at the paper's node limits.
+schedulers:
+  - name: backoff-500
+    kind: backoff
+    node_limit: 500
+
+  - name: ceres-500
+    kind: ceres
+    node_limit: 500
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 500
+
+  - name: backoff-1K
+    kind: backoff
+    node_limit: 1000
+
+  - name: ceres-1K
+    kind: ceres
+    node_limit: 1000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 1000
+
+  - name: backoff-2K
+    kind: backoff
+    node_limit: 2000
+
+  - name: ceres-2K
+    kind: ceres
+    node_limit: 2000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 2000
+
+  - name: backoff-5K
+    kind: backoff
+    node_limit: 5000
+
+  - name: ceres-5K
+    kind: ceres
+    node_limit: 5000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 5000
+
+  - name: backoff-10K
+    kind: backoff
+    node_limit: 10000
+
+  - name: ceres-10K
+    kind: ceres
+    node_limit: 10000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 10000
+
+  - name: backoff-20K
+    kind: backoff
+    node_limit: 20000
+
+  - name: ceres-20K
+    kind: ceres
+    node_limit: 20000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 20000

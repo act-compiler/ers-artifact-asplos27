@@ -1,0 +1,7 @@
+(FPCore (x y)
+  :name "bug329 (missed optimization)"
+  :pre (>= x 0)
+  :herbie-target
+  (atan2 y x)
+
+  (atan (/ y x)))

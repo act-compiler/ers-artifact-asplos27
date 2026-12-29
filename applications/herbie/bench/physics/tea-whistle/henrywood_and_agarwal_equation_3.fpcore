@@ -1,0 +1,3 @@
+(FPCore (c0 A V l)
+ :name "Henrywood and Agarwal, Equation (3)"
+ (* c0 (sqrt (/ A (* V l)))))

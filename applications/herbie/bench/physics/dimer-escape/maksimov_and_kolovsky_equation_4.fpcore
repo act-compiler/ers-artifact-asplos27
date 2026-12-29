@@ -1,0 +1,3 @@
+(FPCore (J l K U)
+ :name "Maksimov and Kolovsky, Equation (4)"
+ (+ (* J (- (exp l) (exp (- l))) (cos (/ K 2))) U))

@@ -1,0 +1,10 @@
+(FPCore (normAngle u n0_i n1_i)
+ :name "Curve intersection, scale width based on ribbon orientation"
+ :precision binary32
+ :pre (and (<= 0 normAngle (/ PI 2))
+           (<= -1 n0_i 1) (<= -1 n1_i 1)
+           (<= 2.328306437e-10 u 1))
+ (let* ([invSinNormAngle (/ 1 (sin normAngle))]
+        [sin0 (* (sin (* (- 1 u) normAngle)) invSinNormAngle)]
+        [sin1 (* (sin (* u normAngle)) invSinNormAngle)])
+  (+ (* sin0 n0_i) (* sin1 n1_i))))

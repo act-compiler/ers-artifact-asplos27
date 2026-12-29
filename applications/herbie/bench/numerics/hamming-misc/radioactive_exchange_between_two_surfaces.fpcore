@@ -1,0 +1,3 @@
+(FPCore (x y)
+ :name "Radioactive exchange between two surfaces"
+ (- (pow x 4) (pow y 4)))

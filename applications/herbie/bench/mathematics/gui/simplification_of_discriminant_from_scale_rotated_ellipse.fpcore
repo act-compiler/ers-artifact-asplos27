@@ -1,0 +1,11 @@
+(FPCore (a b angle x-scale y-scale)
+  :name "Simplification of discriminant from scale-rotated-ellipse"
+  (let* ([θ (* (/ angle 180) PI)]
+         [F (* (* b a) (* b (- a)))]
+         [A (/ (+ (pow (* a (sin θ)) 2) (pow (* b (cos θ)) 2))
+                x-scale x-scale)]
+         [B (/ (* 2 (- (pow b 2) (pow a 2)) (sin θ) (cos θ))
+                x-scale y-scale)]
+         [C (/ (+ (pow (* a (cos θ)) 2) (pow (* b (sin θ)) 2))
+                y-scale y-scale)])
+        (- (* B B) (* 4 A C))))

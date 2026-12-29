@@ -1,0 +1,29 @@
+[package]
+name = "eqmap-domain"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "eqmap_domain"
+path = "src/lib.rs"
+
+[[bin]]
+name = "eqmap-eval"
+path = "src/runner.rs"
+
+[dependencies]
+bitvec = "1.0.1"
+egg = { version = "0.9.3", features = ["lp"] }
+schedulers = { path = "../../../schedulers" }
+serde = { version = "1", features = ["derive"] }
+safety-pass = { version = "0.4.9", features = ["id"] }
+sv-parser = "0.13.5"
+
+[lints.clippy]
+manual_range_contains = "allow"
+
+[features]
+default = ["dyn_decomp"]
+egraph_fold = []
+cut_analysis = []
+dyn_decomp = ["cut_analysis"]

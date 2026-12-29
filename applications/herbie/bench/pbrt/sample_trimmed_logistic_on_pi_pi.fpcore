@@ -1,0 +1,8 @@
+(FPCore (u s)
+ :name "Sample trimmed logistic on [-pi, pi]"
+ :precision binary32
+ :pre (and (<= 2.328306437e-10 u 1) (<= 0 s 1.0651631))
+ (let* ([lcdf_lo (/ 1 (+ 1 (exp (/ PI s))))]
+        [lcdf_hi (/ 1 (+ 1 (exp (/ (- PI) s))))]
+        [k (- lcdf_hi lcdf_lo)])
+  (* (- s) (log (- (/ 1 (+ (* u k) lcdf_lo)) 1)))))

@@ -1,0 +1,7 @@
+(FPCore ()
+ :name "Rectangular parallelepiped of dimension a×b×c"
+ :herbie-target
+ (let ([d 2] [a 1] [b (/ 1 9)] [c (/ 1 9)])
+   (+ (+ (* (* c a) d) (* d (* b c))) (* d (* a b))))
+ (let ([d 2] [a 1] [b (/ 1 9)] [c (/ 1 9)])
+   (* d (+ (* a b) (* b c) (* c a)))))

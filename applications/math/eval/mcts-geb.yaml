@@ -1,0 +1,13 @@
+# MCTS-GEB at the default node limit.
+schedulers:
+  - name: mcts-geb-5K
+    kind: mcts-geb
+    node_limit: 5000
+    budget: 512
+    max_sim_step: 10
+    gamma: 0.99
+    expansion_worker_num: 1
+    simulation_worker_num: 4
+    iter_limit: 30
+    cost_threshold: 1
+    time_limit: 10

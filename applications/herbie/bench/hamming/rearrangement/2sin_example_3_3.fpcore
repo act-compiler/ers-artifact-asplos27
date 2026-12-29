@@ -1,0 +1,6 @@
+(FPCore (x eps)
+ :name "2sin (example 3.3)"
+ :herbie-target
+ (* 2 (* (cos (+ x (/ eps 2))) (sin (/ eps 2))))
+
+ (- (sin (+ x eps)) (sin x)))

@@ -1,0 +1,6 @@
+(FPCore (s r)
+ :name "Disney BSSRDF, PDF of scattering profile"
+ :precision binary32
+ :pre (and (<= 0 s 256) (< 1e-6 r 1e6))
+ (+ (/ (* 0.25 (exp (/ (- r) s))) (* 2 PI s r))
+    (/ (* 0.75 (exp (/ (- r) (* 3 s)))) (* 6 PI s r))))

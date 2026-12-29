@@ -1,0 +1,9 @@
+(FPCore (x)
+  :name "bug500 (missed optimization)"
+  :pre (< -1e3 x 1e3)
+  :herbie-target
+  (if (< (fabs x) 0.07)
+      (- (+ (- (/ (pow x 3) 6) (/ (pow x 5) 120)) (/ (pow x 7) 5040)))
+      (- (sin x) x))
+
+  (- (sin x) x))

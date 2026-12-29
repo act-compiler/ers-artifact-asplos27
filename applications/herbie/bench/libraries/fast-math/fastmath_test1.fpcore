@@ -1,0 +1,5 @@
+(FPCore (d)
+ :name "FastMath test1"
+ :herbie-target
+ (* d 30)
+ (+ (* d 10) (* d 20)))

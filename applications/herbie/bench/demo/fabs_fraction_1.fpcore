@@ -1,0 +1,3 @@
+(FPCore (x y z)
+ :name "fabs fraction 1"
+ (fabs (- (/ (+ x 4) y) (* (/ x y) z))))

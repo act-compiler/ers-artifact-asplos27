@@ -1,0 +1,3 @@
+(FPCore im_sqr (re im)
+ :name "math.square on complex, imaginary part"
+ (+ (* re im) (* im re)))

@@ -1,0 +1,3 @@
+(FPCore (a b c)
+  :name "Quadratic roots, full range"
+  (/ (+ (- b) (sqrt (- (* b b) (* 4 a c)))) (* 2 a)))

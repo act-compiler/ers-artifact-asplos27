@@ -1,0 +1,13 @@
+diff --git b/applications/math/domain/analysis.rs a/applications/math/domain/analysis.rs
+index d4fcbf9c..f63bfe1f 100644
+--- b/applications/math/domain/analysis.rs
++++ a/applications/math/domain/analysis.rs
+@@ -4,7 +4,7 @@ use ordered_float::NotNan;
+ use super::language::{Constant, Math};
+ use super::utils::EGraph;
+ 
+-#[derive(Default)]
++#[derive(Default, Clone)]
+ pub struct ConstantFold;
+ impl Analysis<Math> for ConstantFold {
+   type Data = Option<(Constant, PatternAst<Math>)>;

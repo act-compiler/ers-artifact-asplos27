@@ -1,0 +1,11 @@
+(FPCore (l Om kx ky)
+ :name "Toniolo and Linder, Equation (3a)"
+ (sqrt
+  (*
+   (/ 1 2)
+   (+
+    1
+    (/
+     1
+     (sqrt
+      (+ 1 (* (pow (/ (* 2 l) Om) 2) (+ (pow (sin kx) 2) (pow (sin ky) 2))))))))))

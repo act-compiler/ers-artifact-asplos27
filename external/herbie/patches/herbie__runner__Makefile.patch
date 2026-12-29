@@ -1,0 +1,18 @@
+diff --git b/applications/herbie/runner/Makefile a/applications/herbie/runner/Makefile
+index 7e5c9bb..71ad639 100644
+--- b/applications/herbie/runner/Makefile
++++ a/applications/herbie/runner/Makefile
+@@ -13,7 +13,13 @@ clean:
+ 	raco pkg remove --force egg-herbie-windows && echo "Uninstalled old egg-herbie" || :
+ 	raco pkg remove --force egg-herbie-osx && echo "Uninstalled old egg-herbie" || :
+ 
++# Racket dependencies at fixed revisions; the catalog serves newer ones
++RIVAL_REV := 4d2334a05338be8df9c6924e30534d693f83267d
++FPBENCH_REV := 7e2b76b1c3b55f923753e23ddfc979f847c50dbb
++
+ update:
++	raco pkg install --skip-installed --auto --name rival "https://github.com/herbie-fp/rival.git#$(RIVAL_REV)"
++	raco pkg install --skip-installed --auto --name fpbench "https://github.com/FPBench/FPBench.git#$(FPBENCH_REV)"
+ 	raco pkg install --skip-installed --auto --name herbie src/
+ 	raco pkg update --name herbie --deps search-auto src/
+ 

@@ -1,0 +1,7 @@
+(FPCore (x)
+  :name "bug323 (missed optimization)"
+  :pre (<= 0 x 0.5)
+  :herbie-target
+  (* 2 (asin (sqrt (/ x 2))))
+
+  (acos (- 1 x)))

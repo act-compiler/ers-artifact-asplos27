@@ -1,0 +1,9 @@
+(FPCore (cosTheta_i cosTheta_O sinTheta_i sinTheta_O v)
+ :name "HairBSDF, Mp, lower"
+ :precision binary32
+ :pre (and (<= -1 cosTheta_i 1) (<= -1 cosTheta_O 1)
+           (<= -1 sinTheta_i 1) (<= -1 sinTheta_O 1)
+           (<= -1.5707964 v 0.1))
+ (let ([a (/ (* cosTheta_i cosTheta_O) v)]
+       [b (/ (* sinTheta_i sinTheta_O) v)])
+  (exp (+ (- a b (/ 1 v)) 0.6931f0 (log (/ 1 (* 2 v)))))))

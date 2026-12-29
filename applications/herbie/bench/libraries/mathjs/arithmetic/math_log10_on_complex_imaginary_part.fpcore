@@ -1,0 +1,3 @@
+(FPCore (re im)
+ :name "math.log10 on complex, imaginary part"
+ (/ (atan2 im re) (log 10)))

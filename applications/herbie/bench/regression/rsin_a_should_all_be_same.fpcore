@@ -1,0 +1,3 @@
+(FPCore (r a b)
+ :name "rsin A (should all be same)"
+ (/ (* r (sin b)) (cos (+ a b))))

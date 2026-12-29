@@ -1,0 +1,15 @@
+(FPCore (a b angle x-scale y-scale)
+  :name "b from scale-rotated-ellipse"
+  (let* ([θ (* (/ angle 180) PI)]
+         [F (* (* b a) (* b (- a)))]
+         [A (/ (+ (pow (* a (sin θ)) 2) (pow (* b (cos θ)) 2))
+                x-scale x-scale)]
+         [B (/ (* 2 (- (pow b 2) (pow a 2)) (sin θ) (cos θ))
+                x-scale y-scale)]
+         [C (/ (+ (pow (* a (cos θ)) 2) (pow (* b (sin θ)) 2))
+                y-scale y-scale)]
+         [B^2-4AC (/ (* 4 F) (pow (* x-scale y-scale) 2))]
+         [q (* 2 B^2-4AC F)]
+         [r (sqrt (+ (pow (- A C) 2) (pow B 2)))])
+        (/ (- (sqrt (* q (- (+ A C) r))))
+       B^2-4AC)))

@@ -1,0 +1,3 @@
+(FPCore (x c s)
+  :name "mixedcos"
+  (/ (cos (* 2 x)) (* (pow c 2) (* (* x (pow s 2)) x))))

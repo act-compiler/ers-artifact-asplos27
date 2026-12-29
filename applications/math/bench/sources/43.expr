@@ -1,0 +1,1 @@
+(ln (sqrt (sin (* (sqrt (cos (cos (pow (+ (d 2 2) (ln 1)) (i (i 0 1) (pow 1 0)))))) (/ (pow (ln (i (pow (* a a) (/ 2 a)) (ln (d 0 a)))) (ln (* (* (sqrt 2) (ln 1)) (/ (/ 2 0) (ln a))))) (cos (i (sin (i (d 1 0) (sqrt 2))) (pow (sqrt (sqrt 1)) (/ (i 1 1) (ln 2))))))))))

@@ -1,0 +1,12 @@
+FROM amd64/python:3.14-slim
+
+# Scopes the prune in setup.sh
+LABEL artifact=ers
+
+# Plotting dependencies
+COPY requirements.txt /requirements.txt
+RUN pip install --no-cache-dir -r /requirements.txt
+
+WORKDIR /ers
+
+CMD ["bash"]

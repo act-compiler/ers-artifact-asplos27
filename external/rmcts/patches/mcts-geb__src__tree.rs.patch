@@ -1,0 +1,51 @@
+diff --git b/schedulers/mcts-geb/src/tree.rs a/schedulers/mcts-geb/src/tree.rs
+index 15b8918..3b959ae 100644
+--- b/schedulers/mcts-geb/src/tree.rs
++++ a/schedulers/mcts-geb/src/tree.rs
+@@ -13,7 +13,7 @@ use std::collections::VecDeque;
+ use std::marker::PhantomData;
+ use std::rc::Rc;
+ use std::thread;
+-use std::time::{Duration, Instant};
++use std::time::Duration;
+ // use log::info;
+ 
+ pub struct ExpTask<L, N>
+@@ -193,14 +193,10 @@ where
+     let mut info;
+     let mut iter = 0;
+     let mut episode_reward = 0.0;
+-    let mut total_planning_time = 0;
+ 
+     // env loop
+     loop {
+-      let planning_time = Instant::now();
+       let action = self.plan(&state, &env);
+-      let planning_time = planning_time.elapsed().as_secs();
+-      total_planning_time += planning_time;
+ 
+       (state, reward, done, info) = env.step(action);
+ 
+@@ -208,18 +204,17 @@ where
+       episode_reward += reward;
+ 
+       println!(
+-        "Iter {}; planning time {}s; reward {}; episode_reward {}; best cost {}",
+-        iter, planning_time, reward, episode_reward, info.best_cost
++        "Iter {}; reward {}; episode_reward {}; best cost {}",
++        iter, reward, episode_reward, info.best_cost
+       );
+-      println!("{}", info.report);
+       println!("************************");
+       if done || info.best_cost < cost_threshold || iter >= iter_limit {
+         break;
+       }
+     }
+     println!(
+-      "[RMCTS] Done:: base_cost {} -> cost {} with iter {} and time {}s",
+-      env.base_cost, info.best_cost, iter, total_planning_time,
++      "[RMCTS] Done:: base_cost {} -> cost {} with iter {}",
++      env.base_cost, info.best_cost, iter,
+     );
+ 
+     self.close();

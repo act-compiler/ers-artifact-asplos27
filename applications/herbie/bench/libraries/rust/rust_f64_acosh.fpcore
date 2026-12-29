@@ -1,0 +1,9 @@
+(FPCore (x)
+  :name "Rust f64::acosh"
+  :spec (acosh x)
+  :pre (>= x 1)
+
+  :herbie-target
+  (log (+ x (* (sqrt (- x 1)) (sqrt (+ x 1)))))
+
+  (log (+ x (sqrt (- (* x x) 1)))))

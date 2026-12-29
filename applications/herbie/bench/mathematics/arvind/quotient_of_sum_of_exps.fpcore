@@ -1,0 +1,5 @@
+(FPCore (a b)
+ :name "Quotient of sum of exps"
+ :herbie-target
+ (/ 1 (+ 1 (exp (- b a))))
+ (/ (exp a) (+ (exp a) (exp b))))

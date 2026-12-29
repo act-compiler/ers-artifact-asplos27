@@ -1,0 +1,8 @@
+(FPCore (alphax alphay u0 cos2phi sin2phi)
+ :name "Beckmann Distribution sample, tan2theta, alphax != alphay, u1 <= 0.5"
+ :precision binary32
+ :pre (and (<= 0.0001 alphax 1) (<= 0.0001 alphay 1) (<= 2.328306437e-10 u0 1)
+           (<= 0 cos2phi 1) (<= 0 sin2phi))
+ (let ([alphax2 (* alphax alphax)]
+       [alphay2 (* alphay alphay)])
+  (/ (- (log (- 1 u0))) (+ (/ cos2phi alphax2) (/ sin2phi alphay2)))))

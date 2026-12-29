@@ -1,0 +1,13 @@
+diff --git b/applications/glenside/domain/analysis.rs a/applications/glenside/domain/analysis.rs
+index 9c78d108..4af24862 100644
+--- b/applications/glenside/domain/analysis.rs
++++ a/applications/glenside/domain/analysis.rs
+@@ -426,7 +426,7 @@ pub struct MyAnalysisDataLegacyData {
+   pub(crate) shape: Option<IxDyn>,
+   pub(crate) usize_value: Option<usize>,
+ }
+-#[derive(Default)]
++#[derive(Default, Clone)]
+ pub struct MyAnalysis {
+   pub name_to_shape: HashMap<String, Vec<usize>>,
+   pub name_to_dtype: HashMap<String, DataType>,

@@ -1,0 +1,7 @@
+(FPCore (x tau)
+ :name "Lanczos kernel"
+ :precision binary32
+ :pre (and (<= 1e-5 x 1) (<= 1 tau 5))
+ (let ([xp (* x PI)])
+  (* (/ (sin (* xp tau)) (* xp tau))
+     (/ (sin xp) xp))))

@@ -1,0 +1,3 @@
+(FPCore (x)
+ :name "cos2 (problem 3.4.1)"
+ (/ (- 1 (cos x)) (* x x)))

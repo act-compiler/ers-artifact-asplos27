@@ -1,0 +1,16 @@
+diff --git b/schedulers/mcts-geb/src/env.rs a/schedulers/mcts-geb/src/env.rs
+index a219c73..35c818b 100644
+--- b/schedulers/mcts-geb/src/env.rs
++++ a/schedulers/mcts-geb/src/env.rs
+@@ -105,9 +105,9 @@ where
+         done = true;
+         self.sat_counter = 0;
+       }
+-      StopReason::TimeLimit(time) => {
++      StopReason::TimeLimit(_) => {
+         // TODO think about how this enables dealing with straggelers!
+-        panic!("egg time limit {}", time);
++        panic!("egg time limit");
+       }
+       StopReason::Saturated => {
+         self.sat_counter += 1;

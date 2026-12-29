@@ -1,0 +1,3 @@
+(FPCore (F l)
+ :name "VandenBroeck and Keller, Equation (6)"
+ (- (* PI l) (* (/ 1 (* F F)) (tan (* PI l)))))

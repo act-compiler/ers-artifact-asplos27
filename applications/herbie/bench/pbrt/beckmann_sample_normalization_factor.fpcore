@@ -1,0 +1,7 @@
+(FPCore (cosTheta c)
+ :name "Beckmann Sample, normalization factor"
+ :precision binary32
+ :pre (and (< 0 cosTheta 0.9999) (< -1 c 1))
+ (let* ([sinTheta (sqrt (- 1 cosTheta cosTheta))]
+        [tanTheta (/ sinTheta cosTheta)])
+  (/ 1 (+ 1 c (* (/ 1 (sqrt PI)) tanTheta (exp (* (- cosTheta) cosTheta)))))))

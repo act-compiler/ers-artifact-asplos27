@@ -1,0 +1,10 @@
+(FPCore (x.re x.im)
+ :name "math.cube on complex, imaginary part"
+ :herbie-target
+ (+
+  (* (* x.re x.im) (* 2 x.re))
+  (* (* x.im (- x.re x.im)) (+ x.re x.im)))
+
+ (+
+  (* (re_sqr x.re x.im) x.im)
+  (* (im_sqr x.re x.im) x.re)))

@@ -1,0 +1,251 @@
+(Fold Union (List
+    (Affine Trans (Vec3 12.2 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 24.4 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 36.6 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 48.8 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 61 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 73.2 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 85.4 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 97.6 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 109.8 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 122 12.2 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 12.2 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 24.4 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 36.6 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 48.8 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 61 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 73.2 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 85.4 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 97.6 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 109.8 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 122 24.4 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 12.2 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 24.4 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 36.6 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 48.8 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 61 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 73.2 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 85.4 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 97.6 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 109.8 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 122 36.6 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 12.2 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 24.4 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 36.6 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 48.8 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 61 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 73.2 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 85.4 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 97.6 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 109.8 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 122 48.8 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 12.2 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 24.4 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 36.6 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 48.8 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 61 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 73.2 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 85.4 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 97.6 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 109.8 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))
+    (Affine Trans (Vec3 122 61 0)
+      (Binop Diff
+          (Cylinder (Vec3 13 7.1 7.1) (Vec3 0 12 2) false)
+          (Affine Trans (Vec3 0 0 3)
+            (Cylinder (Vec3 11 5.1 5.1) (Vec3 0 12 2) false))))))

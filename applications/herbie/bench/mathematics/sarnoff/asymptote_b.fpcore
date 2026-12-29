@@ -1,0 +1,2 @@
+(FPCore (x)
+  :name "Asymptote B" (+ (/ 1 (- x 1)) (/ x (+ x 1))))

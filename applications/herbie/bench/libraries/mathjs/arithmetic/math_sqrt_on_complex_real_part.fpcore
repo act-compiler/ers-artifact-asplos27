@@ -1,0 +1,7 @@
+(FPCore (re im)
+ :name "math.sqrt on complex, real part"
+ :herbie-target
+ (if (< re 0)
+   (* 0.5 (* (sqrt 2) (sqrt (/ (* im im) (- (modulus re im) re)))))
+   (* 0.5 (sqrt (* 2.0 (+ (modulus re im) re)))))
+ (* 0.5 (sqrt (* 2.0 (+ (modulus re im) re)))))

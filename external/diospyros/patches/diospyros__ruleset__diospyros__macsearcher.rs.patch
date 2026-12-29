@@ -1,0 +1,30 @@
+diff --git b/applications/diospyros/ruleset/diospyros/macsearcher.rs a/applications/diospyros/ruleset/diospyros/macsearcher.rs
+index 5dd4774c..a26b919f 100644
+--- b/applications/diospyros/ruleset/diospyros/macsearcher.rs
++++ a/applications/diospyros/ruleset/diospyros/macsearcher.rs
+@@ -84,7 +84,12 @@ impl MacSearcher {}
+ //     (* ?b ?c)           here, map ?a -> 0
+ //     0                   here, map ?a -> 0, ?b -> 0, ?c -> 0
+ impl<A: Analysis<VecLang>> Searcher<VecLang, A> for MacSearcher {
+-  fn search_eclass(&self, egraph: &EGraph<VecLang, A>, eclass: Id) -> Option<SearchMatches> {
++  fn search_eclass_with_limit(
++    &self,
++    egraph: &EGraph<VecLang, A>,
++    eclass: Id,
++    limit: usize,
++  ) -> Option<SearchMatches<'_, VecLang>> {
+     let vec_matches = self.vec_pattern.search_eclass(egraph, eclass);
+     let vec_mac_compatible = match vec_matches {
+       None => None,
+@@ -180,9 +185,11 @@ impl<A: Analysis<VecLang>> Searcher<VecLang, A> for MacSearcher {
+         if new_substs.is_empty() {
+           None
+         } else {
++          new_substs.truncate(limit);
+           Some(SearchMatches {
+             eclass: matches.eclass,
+             substs: new_substs,
++            ast: None,
+           })
+         }
+       }

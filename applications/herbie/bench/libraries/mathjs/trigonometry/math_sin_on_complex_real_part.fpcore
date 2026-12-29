@@ -1,0 +1,3 @@
+(FPCore (re im)
+ :name "math.sin on complex, real part"
+ (* (* 0.5 (sin re)) (+ (exp (- 0 im)) (exp im))))

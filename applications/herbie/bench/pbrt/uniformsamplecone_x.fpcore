@@ -1,0 +1,10 @@
+(FPCore (ux uy maxCos)
+ :name "UniformSampleCone, x"
+ :precision binary32
+ :pre (and (<= 2.328306437e-10 ux 1)
+           (<= 2.328306437e-10 uy 1)
+           (<= 0 maxCos 1))
+ (let* ([cosTheta (+ (- 1 ux) (* ux maxCos))]
+        [sinTheta (sqrt (- 1 (* cosTheta cosTheta)))]
+        [phi (* uy 2 PI)])
+  (* (cos phi) sinTheta)))

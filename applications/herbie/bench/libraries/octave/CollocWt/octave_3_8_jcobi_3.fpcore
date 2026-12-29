@@ -1,0 +1,7 @@
+(FPCore (alpha beta)
+ :pre (and (> alpha -1) (> beta -1))
+ :name "Octave 3.8, jcobi/3"
+ (let ((i 1) (ab (+ alpha beta)) (ad (- beta alpha)) (ap (* beta alpha)))
+   (let ((z1 i))
+     (let ((z (+ ab (* 2 z1))))
+       (/ (+ ab ap 1.0) z z (+ z 1.0))))))

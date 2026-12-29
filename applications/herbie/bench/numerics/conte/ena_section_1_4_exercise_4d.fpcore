@@ -1,0 +1,7 @@
+(FPCore (x eps)
+  :name "ENA, Section 1.4, Exercise 4d"
+  :cite (conte-et-al-1980)
+  :pre (and (<= 0 x 1e9) (<= -1 eps 1))
+  :herbie-target
+  (/ eps (+ x (sqrt (- (* x x) eps))))
+  (- x (sqrt (- (* x x) eps))))

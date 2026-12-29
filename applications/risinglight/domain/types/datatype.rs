@@ -1,0 +1,238 @@
+// Sliced from risinglight src/types/mod.rs: DataType, ColumnIndex, error types.
+// impl From<&crate::parser::DataType> for DataType dropped (sqlparser).
+
+use std::num::ParseIntError;
+use std::str::FromStr;
+
+use parse_display::Display;
+use rust_decimal::Decimal;
+use serde::{Deserialize, Serialize};
+
+use super::{DataValue, ParseBlobError, ParseIntervalError, ParseTimestampError, ParseVectorError};
+
+/// Data type.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum DataType {
+  // NOTE: order matters
+  Null,
+  Bool,
+  Int16,
+  Int32,
+  Int64,
+  // Float32,
+  Float64,
+  // decimal (precision, scale)
+  Decimal(Option<u8>, Option<u8>),
+  Date,
+  Timestamp,
+  TimestampTz,
+  Interval,
+  String,
+  Blob,
+  Struct(Vec<DataType>),
+  Vector(usize),
+}
+
+impl DataType {
+  pub const fn is_null(&self) -> bool {
+    matches!(self, Self::Null)
+  }
+
+  pub const fn is_number(&self) -> bool {
+    matches!(
+      self,
+      Self::Int16 | Self::Int32 | Self::Int64 | Self::Float64 | Self::Decimal(_, _)
+    )
+  }
+
+  pub const fn is_parametric_decimal(&self) -> bool {
+    matches!(self, Self::Decimal(Some(_), _) | Self::Decimal(_, Some(_)))
+  }
+
+  /// Returns the inner types of the struct.
+  pub fn as_struct(&self) -> &[DataType] {
+    let Self::Struct(types) = self else {
+      panic!("not a struct: {self}")
+    };
+    types
+  }
+
+  /// Returns the minimum compatible type of 2 types.
+  pub fn union(&self, other: &Self) -> Option<Self> {
+    use DataType::*;
+    let (a, b) = if self <= other {
+      (self, other)
+    } else {
+      (other, self)
+    }; // a <= b
+    match (a, b) {
+      (Null, _) => Some(b.clone()),
+      (Bool, Bool | Int32 | Int64 | Float64 | Decimal(_, _) | String) => Some(b.clone()),
+      (Int32, Int32 | Int64 | Float64 | Decimal(_, _) | String) => Some(b.clone()),
+      (Int64, Int64 | Float64 | Decimal(_, _) | String) => Some(b.clone()),
+      (Float64, Float64 | Decimal(_, _) | String) => Some(b.clone()),
+      (Decimal(_, _), Decimal(_, _) | String) => Some(b.clone()),
+      (Date, Date | String) => Some(b.clone()),
+      (Interval, Interval | String) => Some(b.clone()),
+      (String, String | Blob) => Some(b.clone()),
+      (Blob, Blob) => Some(b.clone()),
+      (Struct(a), Struct(b)) => {
+        if a.len() != b.len() {
+          return None;
+        }
+        let c = (a.iter().zip(b.iter()))
+          .map(|(a, b)| a.union(b))
+          .collect::<Option<Vec<_>>>()?;
+        Some(Struct(c))
+      }
+      _ => None,
+    }
+  }
+}
+
+impl std::fmt::Display for DataType {
+  fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+    match self {
+      Self::Null => write!(f, "NULL"),
+      Self::Int16 => write!(f, "SMALLINT"),
+      Self::Int32 => write!(f, "INT"),
+      Self::Int64 => write!(f, "BIGINT"),
+      // Self::Float32 => write!(f, "REAL"),
+      Self::Float64 => write!(f, "DOUBLE"),
+      Self::String => write!(f, "STRING"),
+      Self::Blob => write!(f, "BLOB"),
+      Self::Bool => write!(f, "BOOLEAN"),
+      Self::Decimal(p, s) => match (p, s) {
+        (None, None) => write!(f, "DECIMAL"),
+        (Some(p), None) => write!(f, "DECIMAL({p})"),
+        (Some(p), Some(s)) => write!(f, "DECIMAL({p},{s})"),
+        (None, Some(_)) => panic!("invalid decimal"),
+      },
+      Self::Date => write!(f, "DATE"),
+      Self::Timestamp => write!(f, "TIMESTAMP"),
+      Self::TimestampTz => write!(f, "TIMESTAMP WITH TIME ZONE"),
+      Self::Interval => write!(f, "INTERVAL"),
+      Self::Struct(types) => {
+        write!(f, "STRUCT(")?;
+        for t in types.iter().take(1) {
+          write!(f, "{}", t)?;
+        }
+        for t in types.iter().skip(1) {
+          write!(f, ", {}", t)?;
+        }
+        write!(f, ")")
+      }
+      Self::Vector(length) => write!(f, "VECTOR({length})"),
+    }
+  }
+}
+
+#[derive(thiserror::Error, Debug, Clone, PartialEq, Eq)]
+pub enum ParseTypeError {
+  #[error("invalid number: {0}")]
+  ParseIntError(#[from] ParseIntError),
+  #[error("invalid type: {0}")]
+  Invalid(String),
+}
+
+impl FromStr for DataType {
+  type Err = ParseTypeError;
+
+  fn from_str(s: &str) -> Result<Self, Self::Err> {
+    use DataType::*;
+    Ok(match s {
+      "INT" => Int32,
+      "BIGINT" => Int64,
+      // "REAL" => Float32,
+      "DOUBLE" => Float64,
+      "STRING" => String,
+      "BLOB" => Blob,
+      "BOOLEAN" => Bool,
+      "DECIMAL" => Decimal(None, None),
+      _ if s.starts_with("DECIMAL") => {
+        let para = s
+          .strip_prefix("DECIMAL")
+          .unwrap()
+          .trim_matches(|c: char| c == '(' || c == ')' || c.is_ascii_whitespace());
+        match para.split_once(',') {
+          Some((p, s)) => Decimal(Some(p.parse()?), Some(s.parse()?)),
+          None => Decimal(Some(para.parse()?), None),
+        }
+      }
+      "DATE" => Date,
+      "INTERVAL" => Interval,
+      _ => return Err(ParseTypeError::Invalid(s.to_owned())),
+    })
+  }
+}
+
+/// The error type of value type convention.
+#[derive(thiserror::Error, Debug, Clone, PartialEq)]
+pub enum ConvertError {
+  #[error("failed to convert string {0:?} to int: {1}")]
+  ParseInt(String, #[source] std::num::ParseIntError),
+  #[error("failed to convert string {0:?} to float: {1}")]
+  ParseFloat(String, #[source] std::num::ParseFloatError),
+  #[error("failed to convert string {0:?} to bool: {1}")]
+  ParseBool(String, #[source] std::str::ParseBoolError),
+  #[error("failed to convert string {0:?} to decimal: {1}")]
+  ParseDecimal(String, #[source] rust_decimal::Error),
+  #[error("failed to convert string {0:?} to date: {1}")]
+  ParseDate(String, #[source] chrono::ParseError),
+  #[error("failed to convert string {0:?} to timestamp: {1}")]
+  ParseTimestamp(String, #[source] ParseTimestampError),
+  #[error("failed to convert string {0:?} to timestamp with time zone: {1}")]
+  ParseTimestampTz(String, #[source] ParseTimestampError),
+  #[error("failed to convert string {0:?} to interval: {1}")]
+  ParseInterval(String, #[source] ParseIntervalError),
+  #[error("failed to convert string {0:?} to blob: {1}")]
+  ParseBlob(String, #[source] ParseBlobError),
+  #[error("failed to convert string {0:?} to vector: {1}")]
+  ParseVector(String, #[source] ParseVectorError),
+  #[error("failed to convert {0} to decimal")]
+  ToDecimalError(DataValue),
+  #[error("failed to convert {0} from decimal {1}")]
+  FromDecimalError(DataType, Decimal),
+  #[error("failed to convert {0} from date")]
+  FromDateError(DataType),
+  #[error("failed to convert {0} from interval")]
+  FromIntervalError(DataType),
+  #[error("failed to cast {0} to type {1}")]
+  Cast(String, &'static str),
+  #[error("constant {0} overflows {1}")]
+  Overflow(DataValue, DataType),
+  #[error("no function {0}({1})")]
+  NoUnaryOp(String, &'static str),
+  #[error("no function {0}({1}, {2})")]
+  NoBinaryOp(String, &'static str, &'static str),
+  #[error("no function {0}({1}, {2}, {3})")]
+  NoTernaryOp(String, &'static str, &'static str, &'static str),
+  #[error("no cast {0} -> {1}")]
+  NoCast(&'static str, DataType),
+}
+
+/// The physical index to the column from child plan.
+///
+/// It is equivalent to `InputRef` in the old planner.
+#[derive(Debug, Display, PartialEq, Eq, PartialOrd, Ord, Hash, Copy, Clone)]
+#[display("#{0}")]
+pub struct ColumnIndex(pub u32);
+
+#[derive(thiserror::Error, Debug, Clone)]
+#[error("parse column index error: {}")]
+pub enum ParseColumnIndexError {
+  #[error("no leading '#'")]
+  NoLeadingSign,
+  #[error("invalid number: {0}")]
+  InvalidNum(#[from] std::num::ParseIntError),
+}
+
+impl FromStr for ColumnIndex {
+  type Err = ParseColumnIndexError;
+
+  fn from_str(s: &str) -> Result<Self, Self::Err> {
+    let body = s.strip_prefix('#').ok_or(Self::Err::NoLeadingSign)?;
+    let num = body.parse()?;
+    Ok(Self(num))
+  }
+}

@@ -1,0 +1,3 @@
+(FPCore (re im)
+ :name "math.log10 on complex, real part"
+ (/ (log (modulus re im)) (log 10)))

@@ -1,0 +1,9 @@
+(FPCore (a b eps)
+ :name "expq3 (problem 3.4.2)"
+ :pre (and (< -1 eps) (< eps 1))
+ :herbie-target
+ (/ (+ a b) (* a b))
+
+ (/
+  (* eps (- (exp (* (+ a b) eps)) 1))
+  (* (- (exp (* a eps)) 1) (- (exp (* b eps)) 1))))

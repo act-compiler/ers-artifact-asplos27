@@ -1,0 +1,5 @@
+(FPCore (a b)
+ :name "Difference of squares"
+ :herbie-target
+ (* (+ a b) (- a b))
+ (- (* a a) (* b b)))

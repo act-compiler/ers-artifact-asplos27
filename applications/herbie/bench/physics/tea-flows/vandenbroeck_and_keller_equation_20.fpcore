@@ -1,0 +1,6 @@
+(FPCore (f)
+ :name "VandenBroeck and Keller, Equation (20)"
+ (let ((PI/4 (/ PI 4)))
+   (let ((exp+ (exp (* PI/4 f))))
+     (let ((exp- (exp (- (* PI/4 f)))))
+       (- (* (/ 1 PI/4) (log (/ (+ exp+ exp-) (- exp+ exp-)))))))))

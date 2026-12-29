@@ -1,0 +1,3 @@
+(FPCore (kx ky th)
+ :name "Toniolo and Linder, Equation (3b), real"
+ (* (/ (sin ky) (sqrt (+ (pow (sin kx) 2) (pow (sin ky) 2)))) (sin th)))

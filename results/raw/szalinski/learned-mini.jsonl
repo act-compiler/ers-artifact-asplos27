@@ -1,0 +1,26 @@
+{"label":{"bench":"bench/CNCBitCase","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":396.01750300000003,"nodes":2358,"classes":877,"iterations":20234,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/CNCBitCase","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":31.008035000000003,"nodes":12338,"classes":4059,"iterations":22,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/CardFramer","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":318.01248,"nodes":547,"classes":262,"iterations":92925,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/CardFramer","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":115.00832,"nodes":28837,"classes":10126,"iterations":23,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/CassetteStorage","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":258.011355,"nodes":655,"classes":279,"iterations":71135,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/CassetteStorage","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":29.005052999999997,"nodes":18137,"classes":4667,"iterations":20,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/ChargingStation","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":258.0113099999999,"nodes":650,"classes":274,"iterations":71348,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/ChargingStation","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":39.02405399999999,"nodes":37254,"classes":11975,"iterations":14,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/CircleCell","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":160.00516299999998,"nodes":94,"classes":67,"iterations":695437,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/CircleCell","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":35.008044999999996,"nodes":12674,"classes":3678,"iterations":66,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/GearFlat","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":2141.0655779999997,"nodes":230,"classes":227,"iterations":1305382,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/GearFlat","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":78.996071,"nodes":12350,"classes":3514,"iterations":26,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/HexWrenchHolder","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":622.0196340000001,"nodes":3341,"classes":1249,"iterations":15533,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/HexWrenchHolder","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":36.017061999999996,"nodes":10005,"classes":2512,"iterations":33,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/Nintendo","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":507.03693900000013,"nodes":67,"classes":67,"iterations":3691051,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/Nintendo","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":46.00508,"nodes":2220,"classes":490,"iterations":139,"stop_reason":"other(DRS stop)","sound":true}}
+{"label":{"bench":"bench/RaspberryPiCover","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":488.02176499999996,"nodes":4469,"classes":1618,"iterations":8612,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/RaspberryPiCover","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":25.008041,"nodes":10764,"classes":3850,"iterations":22,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/SDCardRack","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":374.016568,"nodes":1644,"classes":639,"iterations":31430,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/SDCardRack","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":58.00007000000001,"nodes":10018,"classes":3625,"iterations":28,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/SingleRowHolder","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":391.01240500000006,"nodes":887,"classes":391,"iterations":71134,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/SingleRowHolder","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":34.01406,"nodes":10123,"classes":2391,"iterations":21,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/TackleBox","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":519.018829,"nodes":2002,"classes":772,"iterations":20151,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/TackleBox","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":52.013113999999995,"nodes":24374,"classes":10739,"iterations":16,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/Tray","phase":"pre","scheduler":"drs-mini-10K"},"result":{"cost":1603.1017700000007,"nodes":134,"classes":133,"iterations":1401140,"stop_reason":"time_limit","sound":true}}
+{"label":{"bench":"bench/Tray","phase":"main","scheduler":"drs-mini-10K"},"result":{"cost":39.008103000000006,"nodes":1009,"classes":294,"iterations":128,"stop_reason":"other(DRS stop)","sound":true}}

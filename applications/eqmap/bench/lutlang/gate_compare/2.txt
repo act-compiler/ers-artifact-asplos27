@@ -1,0 +1,1 @@
+(NOT (NOR (NOT (NOR (NOT (NOR (XOR a0 b0) (XOR a1 b1))) (NOT (NOR (XOR a2 b2) (XOR a3 b3))))) (NOT (NOR (NOT (NOR (XOR a4 b4) (XOR a5 b5))) (NOT (NOR (XOR a6 b6) (XOR a7 b7)))))))

@@ -1,0 +1,6 @@
+(FPCore (cosTheta alpha)
+ :name "GTR1 distribution"
+ :precision binary32
+ :pre (and (<= 0 cosTheta 1) (<= 0.0001 alpha 1))
+ (let ([alpha2 (* alpha alpha)])
+  (/ (- alpha2 1) (* PI (log alpha2) (+ 1 (* (- alpha2 1) cosTheta cosTheta))))))

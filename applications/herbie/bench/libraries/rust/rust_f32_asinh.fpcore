@@ -1,0 +1,10 @@
+(FPCore (x)
+  :name "Rust f32::asinh"
+  :spec (asinh x)
+  :precision binary32
+
+  :herbie-target
+  (let* ([ax (fabs x)] [ix (/ 1 ax)])
+    (copysign (log1p (+ ax (/ ax (+ (hypot 1 ix) ix)))) x))
+
+  (copysign (log (+ (fabs x) (sqrt (+ (* x x) 1)))) x))

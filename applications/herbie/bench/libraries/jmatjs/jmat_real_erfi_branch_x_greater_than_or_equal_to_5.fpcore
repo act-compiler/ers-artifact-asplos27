@@ -1,0 +1,13 @@
+(FPCore (x)
+ :name "Jmat.Real.erfi, branch x greater than or equal to 5"
+ :pre (>= x 0.5)
+ (let ((sqrtPI (sqrt PI)))
+   (let ((ps (/ 1 sqrtPI)))
+     (let ((x* (fabs x)))
+       (let ((xi (/ 1 x*)))
+         (let ((xi3 (* xi xi xi)))
+           (let ((xi5 (* xi3 xi xi)))
+             (let ((xi7 (* xi5 xi xi)))
+               (let ((e (exp (* x* x*))))
+                 (let ((t (+ xi (* (/ 1 2) xi3) (* (/ 3 4) xi5) (* (/ 15 8) xi7))))
+                   (* ps e t)))))))))))

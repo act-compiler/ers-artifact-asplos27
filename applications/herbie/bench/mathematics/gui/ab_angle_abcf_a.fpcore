@@ -1,0 +1,3 @@
+(FPCore (a b angle)
+  :name "ab-angle->ABCF A"
+  (+ (pow (* a (sin (* (/ angle 180) PI))) 2) (pow (* b (cos (* (/ angle 180) PI))) 2)))

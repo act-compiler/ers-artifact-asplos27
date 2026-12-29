@@ -1,0 +1,3 @@
+(FPCore (x)
+ :name "sqrt B (should all be same)"
+ (sqrt (* (* 2 x) x)))

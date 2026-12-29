@@ -1,0 +1,11 @@
+# Random at the default node limit.
+schedulers:
+  - name: random-matching-100-5K
+    kind: random
+    node_limit: 5000
+    num_samples: 100
+
+  - name: random-matching-400-5K
+    kind: random
+    node_limit: 5000
+    num_samples: 400

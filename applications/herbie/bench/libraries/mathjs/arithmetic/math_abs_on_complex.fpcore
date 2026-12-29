@@ -1,0 +1,3 @@
+(FPCore modulus (re im)
+ :name "math.abs on complex"
+ (sqrt (+ (* re re) (* im im))))

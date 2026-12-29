@@ -1,0 +1,3 @@
+(FPCore (x)
+ :name "expfmod (used to be hard to sample)"
+ (* (fmod (exp x) (sqrt (cos x))) (exp (- x))))

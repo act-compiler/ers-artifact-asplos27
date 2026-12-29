@@ -1,0 +1,79 @@
+diff --git b/applications/risinglight/domain/analysis.rs a/applications/risinglight/domain/analysis.rs
+index f5f5e33..9b30002 100644
+--- b/applications/risinglight/domain/analysis.rs
++++ a/applications/risinglight/domain/analysis.rs
+@@ -115,32 +115,17 @@ pub fn eval_constant(egraph: &EGraph, enode: &Expr) -> ConstValue {
+     Some(v.clone())
+   } else if let Ref(e) = enode {
+     Some(x(*e)?.clone())
+-  } else if let Some((op, a, b)) = enode.binary_op() {
++  } else if let Some((op, divides, a, b)) = arith_op(enode) {
+     let (a, b) = (x(a)?, x(b)?);
+     if a.is_null() || b.is_null() {
+       return Some(DataValue::Null);
+     }
+-    let array_a = ArrayImpl::from(a);
+-    let array_b = ArrayImpl::from(b);
+-    Some(array_a.binary_op(&op, &array_b).ok()?.get(0))
+-  } else if let Some((op, a)) = enode.unary_op() {
+-    let a = x(a)?;
+-    if a.is_null() {
+-      return Some(DataValue::Null);
++    if !foldable(a, b) || (divides && b.is_zero()) {
++      return None;
+     }
+-    let array_a = ArrayImpl::from(a);
+-    Some(array_a.unary_op(&op).ok()?.get(0))
++    Some(op(a, b))
+   } else if let &IsNull(a) = enode {
+     Some(DataValue::Bool(x(a)?.is_null()))
+-  } else if let &Cast([ty, a]) = enode {
+-    let a = x(a)?;
+-    let ty = egraph[ty].nodes[0].as_type();
+-    // don't eval cast if data type can not be kept
+-    if a.is_null() && !ty.is_null() || ty.is_parametric_decimal() {
+-      return None;
+-    }
+-    // TODO: handle cast error
+-    a.cast(ty).ok()
+   } else if let &Max(a) | &Min(a) | &Avg(a) | &First(a) | &Last(a) = enode {
+     x(a).cloned()
+   } else {
+@@ -148,6 +133,37 @@ pub fn eval_constant(egraph: &EGraph, enode: &Expr) -> ConstValue {
+   }
+ }
+ 
++/// The arithmetic `DataValue` implements natively. Upstream routes every operator through
++/// `ArrayImpl`, which needs sqlparser and a nightly `array` module.
++type ArithOp = fn(&DataValue, &DataValue) -> DataValue;
++
++/// The operator, whether it divides, and its two operands.
++fn arith_op(enode: &Expr) -> Option<(ArithOp, bool, Id, Id)> {
++  use Expr::*;
++  let (op, divides, ids): (ArithOp, bool, &[Id; 2]) = match enode {
++    Add(ids) => (|a, b| a + b, false, ids),
++    Sub(ids) => (|a, b| a - b, false, ids),
++    Mul(ids) => (|a, b| a * b, false, ids),
++    Div(ids) => (|a, b| a / b, true, ids),
++    Mod(ids) => (|a, b| a % b, true, ids),
++    _ => return None,
++  };
++  Some((op, divides, ids[0], ids[1]))
++}
++
++/// The type pairs `DataValue`'s arithmetic accepts; it panics on the rest.
++fn foldable(a: &DataValue, b: &DataValue) -> bool {
++  use DataValue::*;
++  matches!(
++    (a, b),
++    (Int32(_), Int32(_))
++      | (Int64(_), Int64(_))
++      | (Float64(_), Float64(_))
++      | (Decimal(_), Decimal(_))
++      | (Date(_), Interval(_))
++  )
++}
++
+ /// Union `id` with a new constant node if it's constant.
+ pub fn union_constant(egraph: &mut EGraph, id: Id) {
+   if let Some(val) = &egraph[id].data.constant {

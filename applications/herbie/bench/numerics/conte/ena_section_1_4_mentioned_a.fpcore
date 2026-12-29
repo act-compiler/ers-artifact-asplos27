@@ -1,0 +1,7 @@
+(FPCore (x)
+  :name "ENA, Section 1.4, Mentioned, A"
+  :cite (conte-et-al-1980)
+  :pre (<= -0.01 x 0.01)
+  :herbie-target
+  (/ (* (sin x) (sin x)) (+ 1 (cos x)))
+  (- 1 (cos x)))

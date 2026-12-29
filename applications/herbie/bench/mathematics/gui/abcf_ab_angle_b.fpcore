@@ -1,0 +1,7 @@
+(FPCore (A B C F)
+  :name "ABCF->ab-angle b"
+  (let* ([B2-4AC (- (pow B 2) (* 4 A C))]
+         [q (* 2 (* B2-4AC F))]
+         [r (sqrt (+ (pow (- A C) 2) (pow B 2)))])
+         (/ (- (sqrt (* q (- (+ A C) r))))
+            B2-4AC)))

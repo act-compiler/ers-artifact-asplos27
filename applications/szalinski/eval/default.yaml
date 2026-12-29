@@ -1,0 +1,20 @@
+# Backoff and ERS (Online) at the default node limit.
+schedulers:
+  - name: backoff-10K
+    kind: backoff
+    node_limit: 10000
+    match_limit: 100000
+    ban_length: 5
+
+  - name: ceres-10K
+    kind: ceres
+    node_limit: 10000
+    num_generations: 4
+    num_samples: 100
+    num_top: 10
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 10000
+      match_limit: 100000
+      ban_length: 5

@@ -1,0 +1,10 @@
+(FPCore (lambda1 lambda2 phi1 phi2)
+ :name "Midpoint on a great circle"
+ (let ((dlambda (- lambda1 lambda2)))
+   (let ((Bx (* (cos phi2) (cos dlambda))) (By (* (cos phi2) (sin dlambda))))
+     (let ((phim
+            (atan2
+             (+ (sin phi1) (sin phi2))
+             (sqrt (+ (pow (+ (cos phi1) Bx) 2) (* By By)))))
+           (lambdam (+ lambda1 (atan2 By (+ (cos phi1) Bx)))))
+       lambdam))))

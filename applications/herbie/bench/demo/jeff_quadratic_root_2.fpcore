@@ -1,0 +1,4 @@
+(FPCore (a b c)
+ :name "jeff quadratic root 2"
+ (let ((d (sqrt (- (* b b) (* 4 a c)))))
+   (if (>= b 0) (/ (* 2 c) (- (- b) d)) (/ (+ (- b) d) (* 2 a)))))

@@ -1,0 +1,17 @@
+diff --git b/applications/eqmap/domain/analysis.rs a/applications/eqmap/domain/analysis.rs
+index 0f071bfa..70f53f31 100644
+--- b/applications/eqmap/domain/analysis.rs
++++ a/applications/eqmap/domain/analysis.rs
+@@ -134,11 +134,7 @@ impl Analysis<lut::LutLang> for LutAnalysis {
+     *to = merged;
+     DidMerge(merged_to, *to != from)
+   }
+-  fn make(
+-    egraph: &mut egg::EGraph<lut::LutLang, Self>,
+-    enode: &lut::LutLang,
+-    _id: egg::Id,
+-  ) -> Self::Data {
++  fn make(egraph: &egg::EGraph<lut::LutLang, Self>, enode: &lut::LutLang) -> Self::Data {
+     match enode {
+       lut::LutLang::Program(p) => LutAnalysisData::new(Some(*p), None, None, None),
+       lut::LutLang::Const(c) => LutAnalysisData::new(None, Some(*c), None, None),

@@ -1,0 +1,15 @@
+{
+  "num_ops": 26,
+  "num_rules": 30,
+  "hidden": 128,
+  "blocks": 5,
+  "op_emb_dim": 32,
+  "cls_feat_dim": 26,
+  "enode_feat_dim": 17,
+  "rule_feat_dim": 9,
+  "pos_emb_dim": 16,
+  "rule_emb_dim": 64,
+  "local_heads": 4,
+  "global_heads": 4,
+  "alpha": 0.1
+}

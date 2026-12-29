@@ -1,0 +1,5 @@
+(FPCore (x)
+  :name "ENA, Section 1.4, Exercise 1"
+  :cite (conte-et-al-1980)
+  :pre (<= 1.99 x 2.01)
+  (* (cos x) (exp (* 10 (* x x)))))

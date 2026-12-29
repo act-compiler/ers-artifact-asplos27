@@ -1,0 +1,21 @@
+[package]
+name = "szalinski-domain"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "szalinski_domain"
+path = "src/lib.rs"
+
+[[bin]]
+name = "szalinski-eval"
+path = "src/runner.rs"
+
+[dependencies]
+egg = { version = "0.9.3" }
+indexmap = "1"
+itertools = "0.8"
+log = "0.4"
+ordered-float = "1"
+schedulers = { path = "../../../schedulers" }
+serde = { version = "1", features = ["derive"] }

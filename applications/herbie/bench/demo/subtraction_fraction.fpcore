@@ -1,0 +1,3 @@
+(FPCore (f n)
+ :name "subtraction fraction"
+ (/ (- (+ f n)) (- f n)))

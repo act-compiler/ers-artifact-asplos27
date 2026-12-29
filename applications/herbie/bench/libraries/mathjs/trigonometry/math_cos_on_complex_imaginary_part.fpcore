@@ -1,0 +1,7 @@
+(FPCore (re im)
+ :name "math.cos on complex, imaginary part"
+ :herbie-target
+ (if (< (fabs im) 1)
+   (- (* (sin re) (+ im (* 1/6 im im im) (* 1/120 im im im im im))))
+   (* (* 0.5 (sin re)) (- (exp (- im)) (exp im))))
+ (* (* 0.5 (sin re)) (- (exp (- im)) (exp im))))

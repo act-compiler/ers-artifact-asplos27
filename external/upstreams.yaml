@@ -1,0 +1,49 @@
+# Upstream sources cloned by external/setup.sh.
+
+- name: herbie
+  url: https://github.com/herbie-fp/herbie.git
+  sha: 53aaf9efa3a1c21c707515bd8ac24bf401b1116f
+
+- name: egg
+  url: https://github.com/egraphs-good/egg.git
+  sha: c590048817a35236ce9910e7c1e0b1fac670822c # tag v0.9.5
+
+- name: rmcts
+  url: https://github.com/hgl71964/rmcts.git
+  sha: 0b81ace97ed50a7fbba8130f9f3b6fda550abe4f
+
+- name: ruler
+  url: https://github.com/uwplse/ruler.git
+  sha: 1d01995c5d3f9514f2d661ee8d7d27031688b281
+
+- name: diospyros
+  url: https://github.com/cucapra/diospyros.git
+  sha: 3597eb39fb9ed5ba20d78d53b1a792051820eea5
+
+- name: hdl-benchmarks
+  url: https://github.com/ispras/hdl-benchmarks.git
+  sha: 10c3fb51d0810ce862659211862660dcc270a6af
+
+- name: epfl
+  url: https://github.com/lsils/benchmarks.git
+  sha: 0060e156826e733d69bf5b3322d1bdd0d03a1f9a
+
+- name: eqmap
+  url: https://github.com/cornell-zhang/eqmap.git
+  sha: e2806f8f101ad0913f3962e454ab012ad4070fc4 # tag v0.10.1
+
+- name: glenside
+  url: https://github.com/gussmith23/glenside.git
+  sha: f8e341ed9fedb6be149694e3a7ab7e6cf542fd2e
+
+- name: szalinski
+  url: https://github.com/uwplse/szalinski.git
+  sha: 9ce7acc3c766c8a6f5edd9c431e276502c331b6d
+
+- name: risinglight
+  url: https://github.com/risinglightdb/risinglight.git
+  sha: 930e0b8c1f5e50c94247b350217f85b49304f75b
+
+- name: boole
+  url: https://github.com/Yu-Maryland/BoolE.git
+  sha: d6680f2622a6e794faa35e59a701adf05441ae8c

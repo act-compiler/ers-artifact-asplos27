@@ -1,0 +1,8 @@
+(FPCore (t)
+ :name "fma_test2"
+ :pre (<= 1.9 t 2.1)
+ :herbie-target
+ (let ([x 1.7e308])
+   (fma x t (- x)))
+ (let ([x 1.7e308])
+   (- (* x t) x)))

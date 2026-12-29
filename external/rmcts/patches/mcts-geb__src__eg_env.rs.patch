@@ -1,0 +1,20 @@
+diff --git b/schedulers/mcts-geb/src/eg_env.rs a/schedulers/mcts-geb/src/eg_env.rs
+index d8f116b..827af4e 100644
+--- b/schedulers/mcts-geb/src/eg_env.rs
++++ a/schedulers/mcts-geb/src/eg_env.rs
+@@ -135,12 +135,12 @@ where
+         done = true;
+         self.sat_counter = 0;
+       }
+-      StopReason::TimeLimit(time) => {
++      StopReason::TimeLimit(_) => {
+         // TODO this indicates egraph is exploded?
+         done = true;
+         println!(
+-          "EGG TimeLimit {}s - {}s - {} - {} - {}",
+-          time, report.total_time, report.egraph_nodes, report.egraph_classes, report.memo_size,
++          "EGG TimeLimit - {} - {} - {}",
++          report.egraph_nodes, report.egraph_classes, report.memo_size,
+         );
+       }
+       StopReason::Saturated => {

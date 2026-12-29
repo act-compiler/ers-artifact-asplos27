@@ -1,0 +1,3 @@
+(FPCore (u v t1)
+ :name "Rosa's DopplerBench"
+ (/ (* (- t1) v) (* (+ t1 u) (+ t1 u))))

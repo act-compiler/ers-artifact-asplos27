@@ -1,0 +1,70 @@
+diff --git a/src/catalog/mod.rs b/src/catalog/mod.rs
+index 2be2f1f..3ce3d14 100644
+--- a/src/catalog/mod.rs
++++ b/src/catalog/mod.rs
+@@ -160,13 +160,20 @@ impl FromStr for ColumnRefId {
+     fn from_str(s: &str) -> Result<Self, Self::Err> {
+         let body = s.strip_prefix('$').ok_or(Self::Err::NoLeadingDollar)?;
+         let mut parts = body.rsplit('.');
+-        let column_id = parts.next().ok_or(Self::Err::InvalidColumn)?.parse()?;
++        let last = parts.next().ok_or(Self::Err::InvalidColumn)?;
++        // `Debug` emits "<column_id>(<occurrence>)" for a self-join, plain otherwise.
++        let (col_str, occ_str) = match last.split_once('(') {
++            Some((col, rest)) => (col, rest.strip_suffix(')').ok_or(Self::Err::InvalidColumn)?),
++            None => (last, "0"),
++        };
++        let column_id = col_str.parse()?;
++        let table_occurrence = occ_str.parse()?;
+         let table_id = parts.next().ok_or(Self::Err::InvalidTable)?.parse()?;
+         let schema_id = parts.next().map_or(Ok(0), |s| s.parse())?;
+         Ok(ColumnRefId {
+             schema_id,
+             table_id,
+-            table_occurrence: 0,
++            table_occurrence,
+             column_id,
+         })
+     }
+diff --git a/src/db.rs b/src/db.rs
+index 6b44e1d..4c1c143 100644
+--- a/src/db.rs
++++ b/src/db.rs
+@@ -53,6 +53,38 @@ impl Database {
+         }
+     }
+ 
++    // --- PROBE HARNESS accessors (not upstream) ---
++    /// The database's catalog (populated by any DDL already run).
++    pub fn catalog(&self) -> RootCatalogRef {
++        self.catalog.clone()
++    }
++
++    /// The mock statistics seeded via `SET mock_rowcount_* = ...`.
++    pub fn mock_statistics(&self) -> Statistics {
++        self.config
++            .lock()
++            .unwrap()
++            .mock_stat
++            .clone()
++            .unwrap_or_default()
++    }
++
++    /// Optimizer config, built the same way `run` builds it.
++    pub fn config(&self) -> crate::planner::Config {
++        crate::planner::Config {
++            enable_range_filter_scan: self.storage.support_range_filter_scan(),
++            table_is_sorted_by_primary_key: self.storage.table_is_sorted_by_primary_key(),
++        }
++    }
++
++    /// Bind one statement (already split by the caller) into a pre-optimization plan.
++    pub fn bind_plan(&self, sql: &str) -> Result<RecExpr, Error> {
++        let stmt = parse(sql)?.into_iter().next().unwrap();
++        let mut binder = crate::binder::Binder::new(self.catalog.clone());
++        Ok(binder.bind(stmt)?)
++    }
++    // --- end probe harness ---
++
+     pub async fn shutdown(&self) -> Result<(), Error> {
+         if let StorageImpl::SecondaryStorage(storage) = &self.storage {
+             storage.shutdown().await?;

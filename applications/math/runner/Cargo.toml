@@ -1,0 +1,18 @@
+[package]
+name = "math-domain"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "math_domain"
+path = "src/lib.rs"
+
+[[bin]]
+name = "math-eval"
+path = "src/runner.rs"
+
+[dependencies]
+egg = { version = "0.9.3", features = ["lp"] }
+ordered-float = "3.0.0"
+schedulers = { path = "../../../schedulers" }
+serde = { version = "1", features = ["derive"] }

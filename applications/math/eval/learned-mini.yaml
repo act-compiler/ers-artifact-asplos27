@@ -1,0 +1,11 @@
+# Mini ERS (Learned) at the default node limit, with model_dir relative to applications/math/.
+schedulers:
+  - name: drs-mini-5K
+    kind: ceres-policy
+    node_limit: 5000
+    model_dir: ../../drs/models/math-mini
+    threshold: 0.35
+    base:
+      name: backoff-inner
+      kind: backoff
+      node_limit: 5000

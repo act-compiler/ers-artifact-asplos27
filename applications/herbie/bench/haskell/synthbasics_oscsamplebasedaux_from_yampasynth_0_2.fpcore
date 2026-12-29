@@ -1,0 +1,3 @@
+(FPCore  (x y z)
+ :name "SynthBasics:oscSampleBasedAux from YampaSynth-0.2"
+ (+ x (* y (- z x))))

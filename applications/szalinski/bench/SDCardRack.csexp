@@ -1,0 +1,79 @@
+(Binop Diff
+    (Affine Trans (Vec3 28.5 15 15)
+      (Affine Scale (Vec3 57 30 30)
+        (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+          (Cube (Vec3 1 1 1) false))))
+    (Binop Diff
+        (Affine Trans (Vec3 28.5 17.5 15.0001)
+          (Affine Scale (Vec3 57 25 27)
+            (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+              (Cube (Vec3 1 1 1) false))))
+        (Binop Union
+            (Binop Union
+                (Binop Union
+                    (Binop Union
+                        (Binop Union
+                            (Binop Union
+                                (Binop Union
+                                    (Binop Union
+                                        (Binop Union
+                                            (Binop Union
+                                                (Binop Union
+                                                    (Binop Union
+                                                        (Binop Union
+                                                            (Affine Trans (Vec3 55.5 17.5 2.25)
+                                                              (Affine Scale (Vec3 3 25 1.5)
+                                                                (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                                                  (Cube (Vec3 1 1 1) false))))
+                                                            (Affine Trans (Vec3 2.25 17.5 2.25)
+                                                              (Affine Scale (Vec3 4.5 25 1.5)
+                                                                (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                                                  (Cube (Vec3 1 1 1) false)))))
+                                                        (Affine Trans (Vec3 11.25 17.5 2.25)
+                                                          (Affine Scale (Vec3 4.5 25 1.5)
+                                                            (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                                              (Cube (Vec3 1 1 1) false)))))
+                                                    (Affine Trans (Vec3 20.25 17.5 2.25)
+                                                      (Affine Scale (Vec3 4.5 25 1.5)
+                                                        (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                                          (Cube (Vec3 1 1 1) false)))))
+                                                (Affine Trans (Vec3 29.25 17.5 2.25)
+                                                  (Affine Scale (Vec3 4.5 25 1.5)
+                                                    (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                                      (Cube (Vec3 1 1 1) false)))))
+                                            (Affine Trans (Vec3 38.25 17.5 2.25)
+                                              (Affine Scale (Vec3 4.5 25 1.5)
+                                                (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                                  (Cube (Vec3 1 1 1) false)))))
+                                        (Affine Trans (Vec3 47.25 17.5 2.25)
+                                          (Affine Scale (Vec3 4.5 25 1.5)
+                                            (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                              (Cube (Vec3 1 1 1) false)))))
+                                    (Affine Trans (Vec3 2.25 17.5 28.25)
+                                      (Affine Scale (Vec3 4.5 25 0.5)
+                                        (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                          (Cube (Vec3 1 1 1) false)))))
+                                (Affine Trans (Vec3 55.5 17.5 28.25)
+                                  (Affine Scale (Vec3 3 25 0.5)
+                                    (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                      (Cube (Vec3 1 1 1) false)))))
+                            (Affine Trans (Vec3 47.25 17.5 28.25)
+                              (Affine Scale (Vec3 4.5 25 0.5)
+                                (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                                  (Cube (Vec3 1 1 1) false)))))
+                        (Affine Trans (Vec3 38.25 17.5 28.25)
+                          (Affine Scale (Vec3 4.5 25 0.5)
+                            (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                              (Cube (Vec3 1 1 1) false)))))
+                    (Affine Trans (Vec3 29.25 17.5 28.25)
+                      (Affine Scale (Vec3 4.5 25 0.5)
+                        (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                          (Cube (Vec3 1 1 1) false)))))
+                (Affine Trans (Vec3 20.25 17.5 28.25)
+                  (Affine Scale (Vec3 4.5 25 0.5)
+                    (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                      (Cube (Vec3 1 1 1) false)))))
+            (Affine Trans (Vec3 11.25 17.5 28.25)
+              (Affine Scale (Vec3 4.5 25 0.5)
+                (Affine Trans (Vec3 -0.5 -0.5 -0.5)
+                  (Cube (Vec3 1 1 1) false)))))))

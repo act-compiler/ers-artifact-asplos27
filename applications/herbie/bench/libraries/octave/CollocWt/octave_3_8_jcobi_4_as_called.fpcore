@@ -1,0 +1,6 @@
+(FPCore (i)
+ :pre (and (> i 0))
+ :name "Octave 3.8, jcobi/4, as called"
+ (let ((z (* 2 i)))
+   (let ((z* (* z z)) (y (* i i)))
+     (let ((y* (* y y))) (/ y* z* (- z* 1.0))))))

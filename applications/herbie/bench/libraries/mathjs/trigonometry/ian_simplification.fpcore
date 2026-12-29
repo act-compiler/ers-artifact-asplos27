@@ -1,0 +1,6 @@
+(FPCore (x)
+  :name "Ian Simplification"
+  :herbie-target (asin x)
+  (- (/ PI 2)
+     (* 2
+        (asin (sqrt (/ (- 1 x) 2))))))

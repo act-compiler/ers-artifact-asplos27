@@ -1,0 +1,3 @@
+(FPCore (re im)
+ :name "math.exp on complex, real part"
+ (* (exp re) (cos im)))

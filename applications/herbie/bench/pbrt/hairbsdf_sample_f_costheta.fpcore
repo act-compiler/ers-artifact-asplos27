@@ -1,0 +1,5 @@
+(FPCore (u v)
+ :name "HairBSDF, sample_f, cosTheta"
+ :precision binary32
+ :pre (and (<= 1e-5 u 1) (<= 0 v 109.746574))
+ (+ 1 (* v (log (+ u (* (- 1 u) (exp (/ -2 v))))))))

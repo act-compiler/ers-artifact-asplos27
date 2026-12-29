@@ -1,0 +1,5 @@
+(FPCore (x)
+  :name "ENA, Section 1.4, Mentioned, B"
+  :cite (conte-et-al-1980)
+  :pre (<= 0.999 x 1.001)
+  (/ 10 (- 1 (* x x))))

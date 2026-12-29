@@ -1,0 +1,4 @@
+(FPCore (g h a)
+  :name "2-ancestry mixing, positive discriminant"
+  (+ (cbrt (* (/ 1 (* 2 a)) (+ (- g) (sqrt (- (* g g) (* h h))))))
+     (cbrt (* (/ 1 (* 2 a)) (- (- g) (sqrt (- (* g g) (* h h))))))))

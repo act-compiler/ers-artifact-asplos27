@@ -1,0 +1,3 @@
+(FPCore (t l k)
+ :name "Toniolo and Linder, Equation (10-)"
+ (/ 2 (* (/ (pow t 3) (* l l)) (sin k) (tan k) (- (+ 1 (pow (/ k t) 2)) 1))))

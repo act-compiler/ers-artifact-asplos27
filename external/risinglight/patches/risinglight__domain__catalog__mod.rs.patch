@@ -1,0 +1,27 @@
+diff --git b/applications/risinglight/domain/catalog/mod.rs a/applications/risinglight/domain/catalog/mod.rs
+index 99a41342..8ef2b5e5 100644
+--- b/applications/risinglight/domain/catalog/mod.rs
++++ a/applications/risinglight/domain/catalog/mod.rs
+@@ -158,13 +158,20 @@ impl FromStr for ColumnRefId {
+   fn from_str(s: &str) -> Result<Self, Self::Err> {
+     let body = s.strip_prefix('$').ok_or(Self::Err::NoLeadingDollar)?;
+     let mut parts = body.rsplit('.');
+-    let column_id = parts.next().ok_or(Self::Err::InvalidColumn)?.parse()?;
++    let last = parts.next().ok_or(Self::Err::InvalidColumn)?;
++    // `Debug` emits "<column_id>(<occurrence>)" for a self-join, plain otherwise.
++    let (col_str, occ_str) = match last.split_once('(') {
++      Some((col, rest)) => (col, rest.strip_suffix(')').ok_or(Self::Err::InvalidColumn)?),
++      None => (last, "0"),
++    };
++    let column_id = col_str.parse()?;
++    let table_occurrence = occ_str.parse()?;
+     let table_id = parts.next().ok_or(Self::Err::InvalidTable)?.parse()?;
+     let schema_id = parts.next().map_or(Ok(0), |s| s.parse())?;
+     Ok(ColumnRefId {
+       schema_id,
+       table_id,
+-      table_occurrence: 0,
++      table_occurrence,
+       column_id,
+     })
+   }

@@ -1,0 +1,15 @@
+(FPCore (u0 u1 alphax alphay)
+ :name "Trowbridge-Reitz Sample, sample surface normal, cosTheta"
+ :precision binary32
+ :pre (and (<= 2.328306437e-10 u0 1)
+           (<= 2.328306437e-10 u1 0.5)
+           (<= 0.0001 alphax 1)
+           (<= 0.0001 alphay 1))
+ (let* ([phi (atan (* (/ alphay alphax) (tan (+ (* 2 PI u1) (* 0.5 PI)))))]
+        [sinPhi (sin phi)]
+        [cosPhi (cos phi)]
+        [alphax2 (* alphax alphax)]
+        [alphay2 (* alphay alphay)]
+        [alpha2 (/ 1 (+ (/ (* cosPhi cosPhi) alphax2) (/ (* sinPhi sinPhi) alphay2)))]
+        [tanTheta2 (/ (* alpha2 u0) (- 1 u0))])
+  (/ 1 (sqrt (+ 1 tanTheta2)))))

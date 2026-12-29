@@ -1,0 +1,1 @@
+(NOT (NOR (AND s0 a) (AND (NOT s0) b)))

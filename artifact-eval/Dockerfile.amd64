@@ -1,0 +1,49 @@
+FROM amd64/ubuntu:24.04
+
+# Scopes the prune in setup.sh
+LABEL artifact=ers
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Build tools, CBC for egg's LP extractor, and the libraries Racket packages load
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential ca-certificates cmake coinor-libcbc-dev curl git \
+      libfontconfig1 libsqlite3-0 pkg-config python3 python3-venv zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Plotting and harness dependencies
+ENV PATH=/opt/venv/bin:$PATH
+COPY requirements.txt /requirements.txt
+RUN python3 -m venv /opt/venv && pip install --no-cache-dir -r /requirements.txt
+
+# Rust toolchain
+ENV RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+ENV PATH=$CARGO_HOME/bin:$PATH
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.99.0 -c rustfmt
+
+# Racket for the Herbie runner; the installer is amd64 only
+ENV PATH=/opt/racket/bin:$PATH
+RUN curl -fsSL https://download.racket-lang.org/installers/8.17/racket-8.17-x86_64-linux-cs.sh -o /tmp/racket.sh \
+    && sh /tmp/racket.sh --in-place --dest /opt/racket \
+    && rm /tmp/racket.sh
+
+# rival 2.3 and its contemporary fpbench: this Herbie fails with later versions
+RUN raco pkg install --auto --batch --no-docs --name rival \
+      "https://github.com/herbie-fp/rival.git#4d2334a05338be8df9c6924e30534d693f83267d" \
+    && raco pkg install --auto --batch --no-docs --name fpbench \
+      "https://github.com/FPBench/FPBench.git#7e2b76b1c3b55f923753e23ddfc979f847c50dbb"
+
+# Racket formatter for external/setup.sh
+RUN raco pkg install --auto --batch --no-docs --name pretty-expressive-lib \
+      "https://github.com/sorawee/pretty-expressive.git?path=pretty-expressive-lib#8cdb90b6a86d30715de309e4fbc86ac72b5f0715" \
+    && raco pkg install --auto --batch --no-docs --name pretty-expressive \
+      "https://github.com/sorawee/pretty-expressive.git?path=pretty-expressive#8cdb90b6a86d30715de309e4fbc86ac72b5f0715" \
+    && raco pkg install --auto --batch --no-docs --name fmt \
+      "https://github.com/sorawee/fmt.git#4e1ed68e596e656960b44a8244bb33eb4e65ec64"
+
+# git trusts the bind-mounted artifact
+RUN git config --system --add safe.directory /ers
+
+WORKDIR /ers
+
+CMD ["bash"]

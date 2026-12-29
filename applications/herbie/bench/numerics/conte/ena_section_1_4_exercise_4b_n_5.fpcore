@@ -1,0 +1,5 @@
+(FPCore (x eps)
+  :name "ENA, Section 1.4, Exercise 4b, n=5"
+  :cite (conte-et-al-1980)
+  :pre (and (<= -1e9 x 1e9) (<= -1 eps 1))
+  (- (pow (+ x eps) 5) (pow x 5)))

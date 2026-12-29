@@ -1,0 +1,73 @@
+diff --git b/applications/glenside/domain/cost.rs a/applications/glenside/domain/cost.rs
+index a251c53f..9bb93155 100644
+--- b/applications/glenside/domain/cost.rs
++++ a/applications/glenside/domain/cost.rs
+@@ -20,7 +20,7 @@ impl Default for SimpleCostFunction {
+   }
+ }
+ impl CostFunction<Language> for SimpleCostFunction {
+-  type Cost = usize;
++  type Cost = f64;
+ 
+   fn cost<C>(&mut self, enode: &Language, mut costs: C) -> Self::Cost
+   where
+@@ -29,7 +29,9 @@ impl CostFunction<Language> for SimpleCostFunction {
+     use crate::language::Language::*;
+     let base_cost = match enode {
+       Language::RelayOperator(_) => todo!(),
+-      Language::GetAccessShape(_) => todo!(),
++      // The one arm the 22 rules reach (flatten_unflatten_any_access builds it);
++      // scored as MonolithicCostFunction scores it.
++      Language::GetAccessShape(_) => 1.0,
+       Language::RelayOperatorCall(_) => todo!(),
+       Language::RelayActivationLayout(_) => todo!(),
+       Language::RelayKernelLayout(_) => todo!(),
+@@ -42,23 +44,23 @@ impl CostFunction<Language> for SimpleCostFunction {
+       Language::TupleGetItem(_) => todo!(),
+ 
+       // Cannot extract compute: compute must be lowered to an atom.
+-      Compute(_) => std::usize::MAX,
+-      AcceleratorFunc(_) => 1,
+-      AcceleratorCall(_) => 1,
+-      ConstantTensor(_) => 1,
++      Compute(_) => 1000000000.0, // From MonolithicCostFunction.
++      AcceleratorFunc(_) => 1.0,
++      AcceleratorCall(_) => 1.0,
++      ConstantTensor(_) => 1.0,
+       // Extracting hardware atoms is encouraged
+       SystolicArray(_) => {
+         if !self.prefer_systolic_arrays_with_blocking {
+-          1
++          1.0
+         } else {
+-          usize::MAX
++          1000000000.0 // From MonolithicCostFunction.
+         }
+       }
+       SystolicArrayWithBlocking(_) => {
+         if self.prefer_systolic_arrays_with_blocking {
+-          1
++          1.0
+         } else {
+-          usize::MAX
++          1000000000.0 // From MonolithicCostFunction.
+         }
+       }
+       // Extracting various access patterns is essential.
+@@ -77,13 +79,13 @@ impl CostFunction<Language> for SimpleCostFunction {
+       | AccessSqueeze(_)
+       | AccessPad(_)
+       | AccessInsertAxis(_)
+-      | AccessBroadcast(_) => 1,
++      | AccessBroadcast(_) => 1.0,
+       // Other glenside constructs that are necessary.
+       Shape(_) | ShapeOf(_) | SliceShape(_) | ShapeInsertAxis(_) | ShapeRemoveAxis(_) | List(_)
+       | AccessShape(_) | Num(_) | PadType(_) | ComputeType(_) | Symbol(_) | Literal(_)
+-      | NotNanFloat64(_) => 1,
++      | NotNanFloat64(_) => 1.0,
+     };
+ 
+-    enode.fold(base_cost, |sum, id| sum.saturating_add(costs(id)))
++    enode.fold(base_cost, |sum, id| sum + costs(id))
+   }
+ }

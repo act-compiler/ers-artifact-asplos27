@@ -1,0 +1,3 @@
+(FPCore (w l)
+ :name "exp-w (used to crash)"
+ (* (exp (- w)) (pow l (exp w))))

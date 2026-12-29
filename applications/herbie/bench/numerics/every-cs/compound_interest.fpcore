@@ -1,0 +1,9 @@
+(FPCore (i n)
+ :name "Compound Interest"
+ :herbie-target
+ (let ((lnbase
+        (if (== (+ 1 (/ i n)) 1)
+          (/ i n)
+          (/ (* (/ i n) (log (+ 1 (/ i n)))) (- (+ (/ i n) 1) 1)))))
+   (* 100 (/ (- (exp (* n lnbase)) 1) (/ i n))))
+ (* 100 (/ (- (pow (+ 1 (/ i n)) n) 1) (/ i n))))

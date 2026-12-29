@@ -1,0 +1,5 @@
+(FPCore (a b)
+ :name "Exp of sum of logs"
+ :herbie-target
+ (* a b)
+ (exp (+ (log a) (log b))))

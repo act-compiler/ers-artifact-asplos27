@@ -1,0 +1,4 @@
+(FPCore (eh ew t )
+ :name "Example from Robby"
+ (let ([t1 (atan (/ eh ew (tan t)))])
+  (fabs (+ (* ew (sin t) (cos t1)) (* eh (cos t) (sin t1))))))

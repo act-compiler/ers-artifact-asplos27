@@ -1,0 +1,147 @@
+{"label":{"bench":"bench/2d-conv/10x10_2x2","scheduler":"ceres-1K"},"result":{"cost":3483.609,"nodes":1049,"classes":1017,"iterations":1,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_2x2","scheduler":"ceres-2K"},"result":{"cost":116.70999999999995,"nodes":1765,"classes":1256,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_2x2","scheduler":"ceres-5K"},"result":{"cost":116.70999999999995,"nodes":1765,"classes":1256,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_2x2","scheduler":"ceres-10K"},"result":{"cost":116.70999999999995,"nodes":1765,"classes":1256,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_2x2","scheduler":"ceres-20K"},"result":{"cost":116.70999999999995,"nodes":1765,"classes":1256,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_2x2","scheduler":"ceres-50K"},"result":{"cost":116.70999999999995,"nodes":1765,"classes":1256,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_2x2","scheduler":"ceres-100K"},"result":{"cost":116.70999999999995,"nodes":1765,"classes":1256,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_3x3","scheduler":"ceres-1K"},"result":{"cost":5264.899999999998,"nodes":1938,"classes":1938,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_3x3","scheduler":"ceres-2K"},"result":{"cost":5024.104000000001,"nodes":2056,"classes":2020,"iterations":1,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_3x3","scheduler":"ceres-5K"},"result":{"cost":279.79999999999995,"nodes":3995,"classes":2742,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_3x3","scheduler":"ceres-10K"},"result":{"cost":279.79999999999995,"nodes":3995,"classes":2742,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_3x3","scheduler":"ceres-20K"},"result":{"cost":279.79999999999995,"nodes":3995,"classes":2742,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_3x3","scheduler":"ceres-50K"},"result":{"cost":279.79999999999995,"nodes":3995,"classes":2742,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_3x3","scheduler":"ceres-100K"},"result":{"cost":279.79999999999995,"nodes":3995,"classes":2742,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_4x4","scheduler":"ceres-1K"},"result":{"cost":7344.803000000001,"nodes":3334,"classes":3334,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_4x4","scheduler":"ceres-2K"},"result":{"cost":7344.803000000001,"nodes":3334,"classes":3334,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_4x4","scheduler":"ceres-5K"},"result":{"cost":5393.6100000000015,"nodes":5038,"classes":4073,"iterations":6,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_4x4","scheduler":"ceres-10K"},"result":{"cost":498.4300000000001,"nodes":7313,"classes":4901,"iterations":18,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_4x4","scheduler":"ceres-20K"},"result":{"cost":498.4300000000001,"nodes":7313,"classes":4901,"iterations":18,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_4x4","scheduler":"ceres-50K"},"result":{"cost":498.4300000000001,"nodes":7313,"classes":4901,"iterations":18,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/10x10_4x4","scheduler":"ceres-100K"},"result":{"cost":498.4300000000001,"nodes":7313,"classes":4901,"iterations":18,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_2x2","scheduler":"ceres-1K"},"result":{"cost":9072.346999999992,"nodes":2422,"classes":2422,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_2x2","scheduler":"ceres-2K"},"result":{"cost":9072.346999999992,"nodes":2422,"classes":2422,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_2x2","scheduler":"ceres-5K"},"result":{"cost":287.026,"nodes":4313,"classes":3114,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_2x2","scheduler":"ceres-10K"},"result":{"cost":287.026,"nodes":4313,"classes":3114,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_2x2","scheduler":"ceres-20K"},"result":{"cost":287.026,"nodes":4313,"classes":3114,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_2x2","scheduler":"ceres-50K"},"result":{"cost":287.026,"nodes":4313,"classes":3114,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_2x2","scheduler":"ceres-100K"},"result":{"cost":287.026,"nodes":4313,"classes":3114,"iterations":6,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_3x3","scheduler":"ceres-1K"},"result":{"cost":12405.824000000011,"nodes":4968,"classes":4968,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_3x3","scheduler":"ceres-2K"},"result":{"cost":12405.824000000011,"nodes":4968,"classes":4968,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_3x3","scheduler":"ceres-5K"},"result":{"cost":11859.027999999982,"nodes":5219,"classes":5138,"iterations":1,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_3x3","scheduler":"ceres-10K"},"result":{"cost":649.4759999999997,"nodes":9205,"classes":6589,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_3x3","scheduler":"ceres-20K"},"result":{"cost":649.4759999999997,"nodes":9205,"classes":6589,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_3x3","scheduler":"ceres-50K"},"result":{"cost":649.4759999999997,"nodes":9205,"classes":6589,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_3x3","scheduler":"ceres-100K"},"result":{"cost":649.4759999999997,"nodes":9205,"classes":6589,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_4x4","scheduler":"ceres-1K"},"result":{"cost":16964.579000000012,"nodes":8542,"classes":8542,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_4x4","scheduler":"ceres-2K"},"result":{"cost":16964.579000000012,"nodes":8542,"classes":8542,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_4x4","scheduler":"ceres-5K"},"result":{"cost":16964.579000000012,"nodes":8542,"classes":8542,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_4x4","scheduler":"ceres-10K"},"result":{"cost":13557.61099999999,"nodes":10549,"classes":9653,"iterations":4,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_4x4","scheduler":"ceres-20K"},"result":{"cost":1191.9339999999995,"nodes":17039,"classes":11718,"iterations":28,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_4x4","scheduler":"ceres-50K"},"result":{"cost":1191.9339999999995,"nodes":17039,"classes":11718,"iterations":28,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/16x16_4x4","scheduler":"ceres-100K"},"result":{"cost":1191.9339999999995,"nodes":17039,"classes":11718,"iterations":28,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_2x2","scheduler":"ceres-1K"},"result":{"cost":12.563999999999998,"nodes":260,"classes":112,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_2x2","scheduler":"ceres-2K"},"result":{"cost":12.563999999999998,"nodes":146,"classes":112,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_2x2","scheduler":"ceres-5K"},"result":{"cost":12.563999999999998,"nodes":146,"classes":112,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_2x2","scheduler":"ceres-10K"},"result":{"cost":12.563999999999998,"nodes":146,"classes":112,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_2x2","scheduler":"ceres-20K"},"result":{"cost":12.563999999999998,"nodes":146,"classes":112,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_2x2","scheduler":"ceres-50K"},"result":{"cost":12.563999999999998,"nodes":146,"classes":112,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_2x2","scheduler":"ceres-100K"},"result":{"cost":12.563999999999998,"nodes":146,"classes":112,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_3x3","scheduler":"ceres-1K"},"result":{"cost":35.264,"nodes":482,"classes":312,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_3x3","scheduler":"ceres-2K"},"result":{"cost":35.264,"nodes":794,"classes":312,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_3x3","scheduler":"ceres-5K"},"result":{"cost":35.264,"nodes":653,"classes":272,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_3x3","scheduler":"ceres-10K"},"result":{"cost":35.264,"nodes":653,"classes":272,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_3x3","scheduler":"ceres-20K"},"result":{"cost":35.264,"nodes":653,"classes":272,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_3x3","scheduler":"ceres-50K"},"result":{"cost":35.264,"nodes":713,"classes":290,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x3_3x3","scheduler":"ceres-100K"},"result":{"cost":35.264,"nodes":653,"classes":272,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x5_3x3","scheduler":"ceres-1K"},"result":{"cost":51.937999999999995,"nodes":583,"classes":445,"iterations":9,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x5_3x3","scheduler":"ceres-2K"},"result":{"cost":46.78999999999999,"nodes":561,"classes":417,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x5_3x3","scheduler":"ceres-5K"},"result":{"cost":46.78999999999999,"nodes":979,"classes":417,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x5_3x3","scheduler":"ceres-10K"},"result":{"cost":46.78999999999999,"nodes":2626,"classes":1013,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x5_3x3","scheduler":"ceres-20K"},"result":{"cost":46.78999999999999,"nodes":2626,"classes":1013,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x5_3x3","scheduler":"ceres-50K"},"result":{"cost":177.26299999999998,"nodes":48983,"classes":10552,"iterations":25,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/3x5_3x3","scheduler":"ceres-100K"},"result":{"cost":186.92200000000003,"nodes":193732,"classes":63001,"iterations":34,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/4x4_3x3","scheduler":"ceres-1K"},"result":{"cost":58.41000000000001,"nodes":581,"classes":464,"iterations":9,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/4x4_3x3","scheduler":"ceres-2K"},"result":{"cost":51.876,"nodes":607,"classes":450,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/4x4_3x3","scheduler":"ceres-5K"},"result":{"cost":51.876,"nodes":4831,"classes":1981,"iterations":9,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/4x4_3x3","scheduler":"ceres-10K"},"result":{"cost":54.47,"nodes":2477,"classes":877,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/4x4_3x3","scheduler":"ceres-20K"},"result":{"cost":51.876,"nodes":2658,"classes":1026,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/4x4_3x3","scheduler":"ceres-50K"},"result":{"cost":298.7129999999999,"nodes":40537,"classes":8386,"iterations":24,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/4x4_3x3","scheduler":"ceres-100K"},"result":{"cost":51.876,"nodes":2730,"classes":1028,"iterations":11,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/8x8_3x3","scheduler":"ceres-1K"},"result":{"cost":3557.8560000000007,"nodes":1240,"classes":1240,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/8x8_3x3","scheduler":"ceres-2K"},"result":{"cost":2401.0070000000005,"nodes":2005,"classes":1577,"iterations":5,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/2d-conv/8x8_3x3","scheduler":"ceres-5K"},"result":{"cost":176.40399999999997,"nodes":2573,"classes":1761,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/8x8_3x3","scheduler":"ceres-10K"},"result":{"cost":176.40399999999997,"nodes":6095,"classes":1761,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/8x8_3x3","scheduler":"ceres-20K"},"result":{"cost":176.40399999999997,"nodes":6095,"classes":1761,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/8x8_3x3","scheduler":"ceres-50K"},"result":{"cost":176.40399999999997,"nodes":6095,"classes":1761,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/2d-conv/8x8_3x3","scheduler":"ceres-100K"},"result":{"cost":176.40399999999997,"nodes":6095,"classes":1761,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/10x10_10x10","scheduler":"ceres-1K"},"result":{"cost":4408.4000000000015,"nodes":2251,"classes":2251,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/mat-mul/10x10_10x10","scheduler":"ceres-2K"},"result":{"cost":4408.4000000000015,"nodes":2251,"classes":2251,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/mat-mul/10x10_10x10","scheduler":"ceres-5K"},"result":{"cost":258.8999999999998,"nodes":4058,"classes":2902,"iterations":12,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/10x10_10x10","scheduler":"ceres-10K"},"result":{"cost":258.8999999999998,"nodes":4058,"classes":2902,"iterations":12,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/10x10_10x10","scheduler":"ceres-20K"},"result":{"cost":258.8999999999998,"nodes":4058,"classes":2902,"iterations":12,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/10x10_10x10","scheduler":"ceres-50K"},"result":{"cost":258.8999999999998,"nodes":4058,"classes":2902,"iterations":12,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/10x10_10x10","scheduler":"ceres-100K"},"result":{"cost":258.8999999999998,"nodes":4058,"classes":2902,"iterations":12,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/16x16_16x16","scheduler":"ceres-1K"},"result":{"cost":14366.876000000017,"nodes":8833,"classes":8833,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/mat-mul/16x16_16x16","scheduler":"ceres-2K"},"result":{"cost":14366.876000000017,"nodes":8833,"classes":8833,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/mat-mul/16x16_16x16","scheduler":"ceres-5K"},"result":{"cost":14366.876000000017,"nodes":8833,"classes":8833,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/mat-mul/16x16_16x16","scheduler":"ceres-10K"},"result":{"cost":12575.38800000001,"nodes":10018,"classes":9425,"iterations":5,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/mat-mul/16x16_16x16","scheduler":"ceres-20K"},"result":{"cost":1056.9239999999993,"nodes":15368,"classes":11074,"iterations":20,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/16x16_16x16","scheduler":"ceres-50K"},"result":{"cost":1056.9239999999993,"nodes":15368,"classes":11074,"iterations":20,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/16x16_16x16","scheduler":"ceres-100K"},"result":{"cost":1056.9239999999993,"nodes":15368,"classes":11074,"iterations":20,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x2_2x2","scheduler":"ceres-1K"},"result":{"cost":2.0519999999999996,"nodes":41,"classes":33,"iterations":3,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x2_2x2","scheduler":"ceres-2K"},"result":{"cost":2.0519999999999996,"nodes":41,"classes":33,"iterations":3,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x2_2x2","scheduler":"ceres-5K"},"result":{"cost":2.0519999999999996,"nodes":41,"classes":33,"iterations":3,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x2_2x2","scheduler":"ceres-10K"},"result":{"cost":2.0519999999999996,"nodes":41,"classes":33,"iterations":3,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x2_2x2","scheduler":"ceres-20K"},"result":{"cost":2.0519999999999996,"nodes":41,"classes":33,"iterations":3,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x2_2x2","scheduler":"ceres-50K"},"result":{"cost":2.0519999999999996,"nodes":41,"classes":33,"iterations":3,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x2_2x2","scheduler":"ceres-100K"},"result":{"cost":2.0519999999999996,"nodes":41,"classes":33,"iterations":3,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x3_3x3","scheduler":"ceres-1K"},"result":{"cost":6.231999999999999,"nodes":94,"classes":75,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x3_3x3","scheduler":"ceres-2K"},"result":{"cost":6.231999999999999,"nodes":94,"classes":75,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x3_3x3","scheduler":"ceres-5K"},"result":{"cost":6.231999999999999,"nodes":153,"classes":75,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x3_3x3","scheduler":"ceres-10K"},"result":{"cost":6.231999999999999,"nodes":153,"classes":75,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x3_3x3","scheduler":"ceres-20K"},"result":{"cost":6.231999999999999,"nodes":153,"classes":75,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x3_3x3","scheduler":"ceres-50K"},"result":{"cost":6.231999999999999,"nodes":153,"classes":75,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/2x3_3x3","scheduler":"ceres-100K"},"result":{"cost":6.231999999999999,"nodes":153,"classes":75,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/3x3_3x3","scheduler":"ceres-1K"},"result":{"cost":9.398,"nodes":131,"classes":103,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/3x3_3x3","scheduler":"ceres-2K"},"result":{"cost":9.398,"nodes":131,"classes":103,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/3x3_3x3","scheduler":"ceres-5K"},"result":{"cost":9.398,"nodes":131,"classes":103,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/3x3_3x3","scheduler":"ceres-10K"},"result":{"cost":9.398,"nodes":131,"classes":103,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/3x3_3x3","scheduler":"ceres-20K"},"result":{"cost":9.398,"nodes":131,"classes":103,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/3x3_3x3","scheduler":"ceres-50K"},"result":{"cost":9.398,"nodes":131,"classes":103,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/3x3_3x3","scheduler":"ceres-100K"},"result":{"cost":9.398,"nodes":131,"classes":103,"iterations":4,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/4x4_4x4","scheduler":"ceres-1K"},"result":{"cost":16.715999999999994,"nodes":237,"classes":201,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/4x4_4x4","scheduler":"ceres-2K"},"result":{"cost":16.715999999999994,"nodes":1548,"classes":663,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/4x4_4x4","scheduler":"ceres-5K"},"result":{"cost":16.715999999999994,"nodes":424,"classes":201,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/4x4_4x4","scheduler":"ceres-10K"},"result":{"cost":16.715999999999994,"nodes":424,"classes":201,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/4x4_4x4","scheduler":"ceres-20K"},"result":{"cost":16.715999999999994,"nodes":424,"classes":201,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/4x4_4x4","scheduler":"ceres-50K"},"result":{"cost":16.715999999999994,"nodes":424,"classes":201,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/4x4_4x4","scheduler":"ceres-100K"},"result":{"cost":16.715999999999994,"nodes":424,"classes":201,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/8x8_8x8","scheduler":"ceres-1K"},"result":{"cost":2564.5719999999997,"nodes":1185,"classes":1185,"iterations":0,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/mat-mul/8x8_8x8","scheduler":"ceres-2K"},"result":{"cost":135.99599999999998,"nodes":2014,"classes":1490,"iterations":8,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/mat-mul/8x8_8x8","scheduler":"ceres-5K"},"result":{"cost":132.82799999999995,"nodes":2056,"classes":1490,"iterations":9,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/8x8_8x8","scheduler":"ceres-10K"},"result":{"cost":132.82799999999995,"nodes":5036,"classes":1490,"iterations":9,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/8x8_8x8","scheduler":"ceres-20K"},"result":{"cost":132.82799999999995,"nodes":5036,"classes":1490,"iterations":9,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/8x8_8x8","scheduler":"ceres-50K"},"result":{"cost":132.82799999999995,"nodes":5036,"classes":1490,"iterations":9,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/mat-mul/8x8_8x8","scheduler":"ceres-100K"},"result":{"cost":132.82799999999995,"nodes":5036,"classes":1490,"iterations":9,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/q-prod/4r","scheduler":"ceres-1K"},"result":{"cost":299.363,"nodes":497,"classes":183,"iterations":3,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/q-prod/4r","scheduler":"ceres-2K"},"result":{"cost":280.474,"nodes":608,"classes":248,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/q-prod/4r","scheduler":"ceres-5K"},"result":{"cost":280.474,"nodes":609,"classes":248,"iterations":5,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/q-prod/4r","scheduler":"ceres-10K"},"result":{"cost":179.787,"nodes":10010,"classes":2045,"iterations":9,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/q-prod/4r","scheduler":"ceres-20K"},"result":{"cost":30.722999999999992,"nodes":4510,"classes":1438,"iterations":13,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/q-prod/4r","scheduler":"ceres-50K"},"result":{"cost":36.01,"nodes":50728,"classes":8901,"iterations":23,"stop_reason":"node_limit","sound":true}}
+{"label":{"bench":"bench/q-prod/4r","scheduler":"ceres-100K"},"result":{"cost":30.722999999999992,"nodes":6146,"classes":1477,"iterations":10,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/3","scheduler":"ceres-1K"},"result":{"cost":163190.06900000002,"nodes":172,"classes":172,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/3","scheduler":"ceres-2K"},"result":{"cost":163190.06900000002,"nodes":172,"classes":172,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/3","scheduler":"ceres-5K"},"result":{"cost":163190.06900000002,"nodes":172,"classes":172,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/3","scheduler":"ceres-10K"},"result":{"cost":163190.06900000002,"nodes":172,"classes":172,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/3","scheduler":"ceres-20K"},"result":{"cost":163190.06900000002,"nodes":172,"classes":172,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/3","scheduler":"ceres-50K"},"result":{"cost":163190.06900000002,"nodes":172,"classes":172,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/3","scheduler":"ceres-100K"},"result":{"cost":163190.06900000002,"nodes":172,"classes":172,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/4","scheduler":"ceres-1K"},"result":{"cost":47063960.232,"nodes":442,"classes":442,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/4","scheduler":"ceres-2K"},"result":{"cost":47063960.232,"nodes":442,"classes":442,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/4","scheduler":"ceres-5K"},"result":{"cost":47063960.232,"nodes":442,"classes":442,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/4","scheduler":"ceres-10K"},"result":{"cost":47063960.232,"nodes":442,"classes":442,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/4","scheduler":"ceres-20K"},"result":{"cost":47063960.232,"nodes":442,"classes":442,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/4","scheduler":"ceres-50K"},"result":{"cost":47063960.232,"nodes":442,"classes":442,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}
+{"label":{"bench":"bench/qr-decomp/4","scheduler":"ceres-100K"},"result":{"cost":47063960.232,"nodes":442,"classes":442,"iterations":1,"stop_reason":"other(CERES converged)","sound":true}}

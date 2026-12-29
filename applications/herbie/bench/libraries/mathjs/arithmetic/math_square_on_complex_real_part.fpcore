@@ -1,0 +1,3 @@
+(FPCore re_sqr (re im)
+ :name "math.square on complex, real part"
+ (- (* re re) (* im im)))

@@ -1,0 +1,3 @@
+(FPCore (x.re x.im y.re y.im)
+ :name "_multiplyComplex, imaginary part"
+ (+ (* x.re y.im) (* x.im y.re)))

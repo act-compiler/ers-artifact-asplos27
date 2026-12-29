@@ -1,0 +1,11 @@
+(FPCore (x.re x.im y.re y.im)
+ :name "powComplex, imaginary part"
+ (*
+  (exp
+   (-
+    (* (log (modulus x.re x.im)) y.re)
+    (* (atan2 x.im x.re) y.im)))
+  (sin
+   (+
+    (* (log (modulus x.re x.im)) y.im)
+    (* (atan2 x.im x.re) y.re)))))

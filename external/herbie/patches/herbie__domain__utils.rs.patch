@@ -1,0 +1,13 @@
+diff --git b/applications/herbie/domain/utils.rs a/applications/herbie/domain/utils.rs
+index 09ee94dc..41611d4d 100644
+--- b/applications/herbie/domain/utils.rs
++++ a/applications/herbie/domain/utils.rs
+@@ -15,7 +15,7 @@ pub struct IterData {
+ 
+ pub struct Extracted {
+   pub best: RecExpr,
+-  pub cost: usize,
++  pub cost: f64,
+ }
+ 
+ impl IterationData<Math, ConstantFold> for IterData {

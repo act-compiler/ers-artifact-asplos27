@@ -1,0 +1,7 @@
+(FPCore (x)
+  :name "ENA, Section 1.4, Exercise 4a"
+  :cite (conte-et-al-1980)
+  :pre (<= -1 x 1)
+  :herbie-target
+  (* 1/6 (* x x))
+  (/ (- x (sin x)) (tan x)))

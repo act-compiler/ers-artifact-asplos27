@@ -1,0 +1,18 @@
+[package]
+name = "boole-domain"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "boole_domain"
+path = "src/lib.rs"
+
+[[bin]]
+name = "boole-eval"
+path = "src/runner.rs"
+
+[dependencies]
+egg = { version = "0.9.3", features = ["lp"] }
+indexmap = "2"
+schedulers = { path = "../../../schedulers" }
+serde = { version = "1", features = ["derive"] }

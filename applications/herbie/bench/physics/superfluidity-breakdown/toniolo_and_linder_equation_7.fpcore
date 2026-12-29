@@ -1,0 +1,5 @@
+(FPCore (x l t)
+ :name "Toniolo and Linder, Equation (7)"
+ (/
+  (* (sqrt 2) t)
+  (sqrt (- (* (/ (+ x 1) (- x 1)) (+ (* l l) (* 2 (* t t)))) (* l l)))))

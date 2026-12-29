@@ -1,0 +1,5 @@
+(FPCore (x)
+  :name "Rust f64::atanh"
+  :spec (atanh x)
+
+  (* 0.5 (log1p (/ (* 2 x) (- 1 x)))))

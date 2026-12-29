@@ -1,0 +1,120 @@
+diff --git b/applications/risinglight/domain/types/date.rs a/applications/risinglight/domain/types/date.rs
+index b51a9d3..1b7ae47 100644
+--- b/applications/risinglight/domain/types/date.rs
++++ a/applications/risinglight/domain/types/date.rs
+@@ -142,3 +142,115 @@ impl std::fmt::Display for Date {
+     )
+   }
+ }
++
++/// Local reimplementation of `sqlparser::ast::DateTimeField`, not ported.
++#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
++pub enum DateTimeField {
++  Year,
++  Month,
++  Week,
++  Day,
++  Date,
++  Hour,
++  Minute,
++  Second,
++  Century,
++  Decade,
++  Dow,
++  Doy,
++  Epoch,
++  Isodow,
++  Isoyear,
++  Julian,
++  Microsecond,
++  Microseconds,
++  Millenium,
++  Millennium,
++  Millisecond,
++  Milliseconds,
++  Nanosecond,
++  Nanoseconds,
++  Quarter,
++  Timezone,
++  TimezoneHour,
++  TimezoneMinute,
++  NoDateTime,
++}
++
++impl std::fmt::Display for DateTimeField {
++  fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++    use DateTimeField::*;
++    let s = match self {
++      Year => "YEAR",
++      Month => "MONTH",
++      Week => "WEEK",
++      Day => "DAY",
++      Date => "DATE",
++      Hour => "HOUR",
++      Minute => "MINUTE",
++      Second => "SECOND",
++      Century => "CENTURY",
++      Decade => "DECADE",
++      Dow => "DOW",
++      Doy => "DOY",
++      Epoch => "EPOCH",
++      Isodow => "ISODOW",
++      Isoyear => "ISOYEAR",
++      Julian => "JULIAN",
++      Microsecond => "MICROSECOND",
++      Microseconds => "MICROSECONDS",
++      Millenium => "MILLENIUM",
++      Millennium => "MILLENNIUM",
++      Millisecond => "MILLISECOND",
++      Milliseconds => "MILLISECONDS",
++      Nanosecond => "NANOSECOND",
++      Nanoseconds => "NANOSECONDS",
++      Quarter => "QUARTER",
++      Timezone => "TIMEZONE",
++      TimezoneHour => "TIMEZONE_HOUR",
++      TimezoneMinute => "TIMEZONE_MINUTE",
++      NoDateTime => "NODATETIME",
++    };
++    write!(f, "{s}")
++  }
++}
++
++impl FromStr for DateTimeField {
++  type Err = ();
++
++  fn from_str(s: &str) -> Result<Self, Self::Err> {
++    use DateTimeField::*;
++    Ok(match s {
++      "YEAR" => Year,
++      "MONTH" => Month,
++      "WEEK" => Week,
++      "DAY" => Day,
++      "DATE" => Date,
++      "HOUR" => Hour,
++      "MINUTE" => Minute,
++      "SECOND" => Second,
++      "CENTURY" => Century,
++      "DECADE" => Decade,
++      "DOW" => Dow,
++      "DOY" => Doy,
++      "EPOCH" => Epoch,
++      "ISODOW" => Isodow,
++      "ISOYEAR" => Isoyear,
++      "JULIAN" => Julian,
++      "MICROSECOND" => Microsecond,
++      "MICROSECONDS" => Microseconds,
++      "MILLENIUM" => Millenium,
++      "MILLENNIUM" => Millennium,
++      "MILLISECOND" => Millisecond,
++      "MILLISECONDS" => Milliseconds,
++      "NANOSECOND" => Nanosecond,
++      "NANOSECONDS" => Nanoseconds,
++      "QUARTER" => Quarter,
++      "TIMEZONE" => Timezone,
++      "TIMEZONE_HOUR" => TimezoneHour,
++      "TIMEZONE_MINUTE" => TimezoneMinute,
++      "NODATETIME" => NoDateTime,
++      _ => return Err(()),
++    })
++  }
++}

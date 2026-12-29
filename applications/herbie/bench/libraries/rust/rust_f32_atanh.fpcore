@@ -1,0 +1,6 @@
+(FPCore (x)
+  :name "Rust f32::atanh"
+  :spec (atanh x)
+  :precision binary32
+
+  (* 0.5 (log1p (/ (* 2 x) (- 1 x)))))

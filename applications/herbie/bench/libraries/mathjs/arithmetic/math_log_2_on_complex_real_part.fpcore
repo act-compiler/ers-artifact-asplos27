@@ -1,0 +1,5 @@
+(FPCore (re im base)
+ :name "math.log/2 on complex, real part"
+ (/
+  (+ (* (log (modulus re im)) (log base)) (* (atan2 im re) 0))
+  (+ (* (log base) (log base)) (* 0 0))))

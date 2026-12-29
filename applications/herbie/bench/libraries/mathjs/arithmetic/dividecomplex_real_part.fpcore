@@ -1,0 +1,3 @@
+(FPCore (x.re x.im y.re y.im)
+ :name "_divideComplex, real part"
+ (/ (+ (* x.re y.re) (* x.im y.im)) (modulus_sqr y.re y.im)))

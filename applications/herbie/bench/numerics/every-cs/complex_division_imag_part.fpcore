@@ -1,0 +1,7 @@
+(FPCore (a b c d)
+ :name "Complex division, imag part"
+ :herbie-target
+ (if (< (fabs d) (fabs c))
+   (/ (- b (* a (/ d c))) (+ c (* d (/ d c))))
+   (/ (+ (- a) (* b (/ c d))) (+ d (* c (/ c d)))))
+ (/ (- (* b c) (* a d)) (+ (* c c) (* d d))))

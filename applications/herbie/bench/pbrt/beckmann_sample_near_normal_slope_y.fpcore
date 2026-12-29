@@ -1,0 +1,9 @@
+(FPCore (cosTheta_i u1 u2)
+ :name "Beckmann Sample, near normal, slope_y"
+ :precision binary32
+ :pre (and (> cosTheta_i 0.9999) (<= cosTheta_i 1)
+           (<= 2.328306437e-10 u1 1) (<= 2.328306437e-10 u2 1))
+ (let ([r (sqrt (- (log (- 1 u1))))]
+       [sinPhi (sin (* 2 PI u2))]
+       [cosPhi (cos (* 2 PI u2))])
+  (* r sinPhi)))

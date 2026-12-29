@@ -1,0 +1,14 @@
+(FPCore (lambda1 phi1 phi2 delta theta)
+ :name "Destination given bearing on a great circle"
+ (let ((phi2
+        (asin
+         (+
+          (* (sin phi1) (cos delta))
+          (* (cos phi1) (sin delta) (cos theta))))))
+   (let ((lambda2
+          (+
+           lambda1
+           (atan2
+            (* (sin theta) (sin delta) (cos phi1))
+            (- (cos delta) (* (sin phi1) (sin phi2)))))))
+     lambda2)))

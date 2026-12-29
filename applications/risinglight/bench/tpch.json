@@ -1,0 +1,637 @@
+{
+  "source": "risinglightdb/risinglight tests/planner_test/tpch.planner.sql prepare block, plus the view q15 creates",
+  "config": { "enable_range_filter_scan": true, "table_is_sorted_by_primary_key": true },
+  "statistics": {
+    "customer": 150000,
+    "lineitem": 6001215,
+    "nation": 25,
+    "orders": 1500000,
+    "part": 200000,
+    "partsupp": 800000,
+    "region": 5,
+    "supplier": 10000
+  },
+  "tables": [
+    {
+      "name": "nation",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "n_nationkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": true
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "n_name",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 2,
+          "desc": {
+            "name": "n_regionkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 3,
+          "desc": {
+            "name": "n_comment",
+            "data_type": "String",
+            "is_nullable": true,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": [0]
+    },
+    {
+      "name": "region",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "r_regionkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": true
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "r_name",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 2,
+          "desc": {
+            "name": "r_comment",
+            "data_type": "String",
+            "is_nullable": true,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": [0]
+    },
+    {
+      "name": "part",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "p_partkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": true
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "p_name",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 2,
+          "desc": {
+            "name": "p_mfgr",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 3,
+          "desc": {
+            "name": "p_brand",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 4,
+          "desc": {
+            "name": "p_type",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 5,
+          "desc": {
+            "name": "p_size",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 6,
+          "desc": {
+            "name": "p_container",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 7,
+          "desc": {
+            "name": "p_retailprice",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 8,
+          "desc": {
+            "name": "p_comment",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": [0]
+    },
+    {
+      "name": "supplier",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "s_suppkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": true
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "s_name",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 2,
+          "desc": {
+            "name": "s_address",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 3,
+          "desc": {
+            "name": "s_nationkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 4,
+          "desc": {
+            "name": "s_phone",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 5,
+          "desc": {
+            "name": "s_acctbal",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 6,
+          "desc": {
+            "name": "s_comment",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": [0]
+    },
+    {
+      "name": "partsupp",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "ps_partkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "ps_suppkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 2,
+          "desc": {
+            "name": "ps_availqty",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 3,
+          "desc": {
+            "name": "ps_supplycost",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 4,
+          "desc": {
+            "name": "ps_comment",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": []
+    },
+    {
+      "name": "customer",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "c_custkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": true
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "c_name",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 2,
+          "desc": {
+            "name": "c_address",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 3,
+          "desc": {
+            "name": "c_nationkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 4,
+          "desc": {
+            "name": "c_phone",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 5,
+          "desc": {
+            "name": "c_acctbal",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 6,
+          "desc": {
+            "name": "c_mktsegment",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 7,
+          "desc": {
+            "name": "c_comment",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": [0]
+    },
+    {
+      "name": "orders",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "o_orderkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": true
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "o_custkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 2,
+          "desc": {
+            "name": "o_orderstatus",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 3,
+          "desc": {
+            "name": "o_totalprice",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 4,
+          "desc": {
+            "name": "o_orderdate",
+            "data_type": "Date",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 5,
+          "desc": {
+            "name": "o_orderpriority",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 6,
+          "desc": {
+            "name": "o_clerk",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 7,
+          "desc": {
+            "name": "o_shippriority",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 8,
+          "desc": {
+            "name": "o_comment",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": [0]
+    },
+    {
+      "name": "lineitem",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "l_orderkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "l_partkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 2,
+          "desc": {
+            "name": "l_suppkey",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 3,
+          "desc": {
+            "name": "l_linenumber",
+            "data_type": "Int32",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 4,
+          "desc": {
+            "name": "l_quantity",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 5,
+          "desc": {
+            "name": "l_extendedprice",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 6,
+          "desc": {
+            "name": "l_discount",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 7,
+          "desc": {
+            "name": "l_tax",
+            "data_type": { "Decimal": [15, 2] },
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 8,
+          "desc": {
+            "name": "l_returnflag",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 9,
+          "desc": {
+            "name": "l_linestatus",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 10,
+          "desc": {
+            "name": "l_shipdate",
+            "data_type": "Date",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 11,
+          "desc": {
+            "name": "l_commitdate",
+            "data_type": "Date",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 12,
+          "desc": {
+            "name": "l_receiptdate",
+            "data_type": "Date",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 13,
+          "desc": {
+            "name": "l_shipinstruct",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 14,
+          "desc": {
+            "name": "l_shipmode",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 15,
+          "desc": {
+            "name": "l_comment",
+            "data_type": "String",
+            "is_nullable": false,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": []
+    },
+    {
+      "name": "revenue0",
+      "columns": [
+        {
+          "id": 0,
+          "desc": {
+            "name": "supplier_no",
+            "data_type": "Int32",
+            "is_nullable": true,
+            "is_primary": false
+          }
+        },
+        {
+          "id": 1,
+          "desc": {
+            "name": "total_revenue",
+            "data_type": { "Decimal": [30, 4] },
+            "is_nullable": true,
+            "is_primary": false
+          }
+        }
+      ],
+      "ordered_pk_ids": []
+    }
+  ]
+}

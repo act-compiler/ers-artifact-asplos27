@@ -1,0 +1,6 @@
+(FPCore (a b c d e)
+ :pre (<= 1 a 2 b 4 c 8 d 16 e 32)
+ :name "Expression 1, p15"
+ :herbie-target
+ (+ (+ d (+ c (+ a b))) e)
+ (+ (+ (+ (+ e d) c) b) a))

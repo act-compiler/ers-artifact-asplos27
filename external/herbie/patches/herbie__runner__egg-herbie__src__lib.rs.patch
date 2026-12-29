@@ -1,0 +1,40 @@
+diff --git b/applications/herbie/runner/egg-herbie/src/lib.rs a/applications/herbie/runner/egg-herbie/src/lib.rs
+index b2b2f000..2447ca9f 100644
+--- b/applications/herbie/runner/egg-herbie/src/lib.rs
++++ a/applications/herbie/runner/egg-herbie/src/lib.rs
+@@ -1,7 +1,13 @@
+-pub mod math;
++#[path = "../../../domain/mod.rs"]
++pub mod domain;
++pub use domain as math;
++
++#[path = "../../../app.rs"]
++pub mod app;
++
+ pub mod rules;
+ 
+-use egg::{Extractor, Id, Iteration, Language, StopReason, Symbol};
++use egg::{BackoffScheduler, Extractor, Id, Iteration, Language, StopReason, Symbol};
+ use indexmap::IndexMap;
+ use math::*;
+ 
+@@ -175,12 +181,19 @@ pub unsafe extern "C" fn egraph_run_with_iter_limit(
+       }
+ 
+       let rules: Vec<Rewrite> = rules::mk_rules(&ffi_tuples);
++      crate::app::evaluate_on(&runner.egraph, &runner.roots, &rules);
+       ctx.rules = rules;
+ 
++      let mut scheduler = BackoffScheduler::default().with_ban_length(1);
++      for rule in &ctx.rules {
++        scheduler = scheduler.rule_match_limit(rule.name, 20_000);
++      }
++
+       runner.egraph.analysis.constant_fold = is_constant_folding_enabled;
+       runner = runner
+         .with_node_limit(node_limit as usize)
+         .with_iter_limit(iter_limit as usize) // should never hit
++        .with_scheduler(scheduler)
+         .with_time_limit(Duration::from_secs(u64::MAX))
+         .with_hook(|r| {
+           if r.egraph.analysis.unsound.load(Ordering::SeqCst) {

@@ -1,0 +1,3 @@
+(FPCore (re im)
+ :name "math.exp on complex, imaginary part"
+ (* (exp re) (sin im)))

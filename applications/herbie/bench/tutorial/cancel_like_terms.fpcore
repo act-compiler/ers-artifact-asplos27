@@ -1,0 +1,3 @@
+(FPCore (x)
+ :name "Cancel like terms"
+ (- (+ 1 x) x))

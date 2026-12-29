@@ -1,0 +1,5 @@
+(FPCore (d1 d2 d3)
+ :name "FastMath dist3"
+ :herbie-target
+ (* d1 (+ 37 d3 d2))
+ (+ (* d1 d2) (* (+ d3 5) d1) (* d1 32)))

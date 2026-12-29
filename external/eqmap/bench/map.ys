@@ -1,0 +1,7 @@
+# Gate-to-LUT recipe, transcribed from upstream eqmap's bin/eqmap:65-70.
+# Reads in.v and writes out.v; yosys-map.sh stages both in a work dir.
+read_verilog in.v
+synth_xilinx -family xcup -flatten -noclkbuf -noiopad -nocarry -nowidelut -nosrl -nodsp -ise
+clean -purge
+splitnets -ports -format _
+write_verilog -simple-lhs -noattr out.v

@@ -1,0 +1,5 @@
+(FPCore (K m n M l)
+ :name "Maksimov and Kolovsky, Equation (32)"
+ (*
+  (cos (- (/ (* K (+ m n)) 2) M))
+  (exp (- (- (pow (- (/ (+ m n) 2) M) 2)) (- l (fabs (- m n)))))))

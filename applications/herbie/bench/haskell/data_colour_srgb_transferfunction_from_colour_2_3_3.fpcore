@@ -1,0 +1,3 @@
+(FPCore  (x y)
+ :name "Data.Colour.SRGB:transferFunction from colour-2.3.3"
+ (- (* (+ x 1.0) y) x))

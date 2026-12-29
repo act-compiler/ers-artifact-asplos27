@@ -1,0 +1,3 @@
+(FPCore (a b)
+  :name "ab-angle->ABCF D"
+  (- (* a a b b)))

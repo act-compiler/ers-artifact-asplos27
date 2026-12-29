@@ -1,0 +1,4 @@
+(FPCore (x)
+ :name "math.cube on real"
+ :herbie-target (pow x 3)
+ (* (* x x) x))
